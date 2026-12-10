@@ -46,6 +46,8 @@ next-env.d.ts
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+/docs/plans/
+/docs/cv/
 
 # AI agent config
 /.junie/
