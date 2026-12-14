@@ -551,8 +551,7 @@ From top to bottom:
 
 **4. Education**
 - The three entries from the CV, newest first: Haaga-Helia, Palmgren Conservatory, SAMK.
-- The Haaga-Helia entry has a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455
-- The link to the grades: https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785
+- The Haaga-Helia entry has a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455 and to the grades: https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785 
 
 ### Implementation
 
