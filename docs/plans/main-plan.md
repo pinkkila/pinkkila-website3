@@ -535,13 +535,13 @@ From top to bottom:
 - A timeline in chronological order, oldest first, with a short story for each period.
 - Each entry has the years, a title and a story of two to four sentences.
 - Layout: one column, at most `max-w-prose` wide, a vertical line on the left with a pink dot at each entry.
-- The texts are written in `docs/bio/bio-text.md`. That file decides what is told about 2019–2020.
+- The texts are written in `docs/bio/bio-text.md` and are used on the site as written. Nothing is added to them.
 
 | Years | Period | Facts from the CV |
 | --- | --- | --- |
-| 2010–2016 | Business studies and Kela | Bachelor of Business Administration, SAMK, 2010–2015. Benefit Processor at Kela, 2013–2016. |
+| 2010–2016 | Business studies and Kela | Bachelor of Business Administration, SAMK, 2010–2015. Trainee at Kela, 2012 (not in the CV). Benefit Processor at Kela, 2013–2016. |
 | 2016–2021 | Music | Freelance musician and music technologist, 2016–2020. Palmgren Conservatory, 2017–2021. |
-| 2019–2020 | The change | From `docs/bio/bio-text.md`. |
+| 2020 | A change of plans | From `docs/bio/bio-text.md`. |
 | 2021–2022 | Sales at Gigantti | Salesperson, 06/2021–12/2022. |
 | 2023–2026 | Software development | Business Information Technology, Haaga-Helia, 01/2023–05/2026. Thesis on the BFF pattern. Scrum Master in team projects. |
 
@@ -551,8 +551,8 @@ From top to bottom:
 
 **4. Education**
 - The three entries from the CV, newest first: Haaga-Helia, Palmgren Conservatory, SAMK.
-- The Haaga-Helia entry has a link to the thesis.
-- The link to the grades is not on the site.
+- The Haaga-Helia entry has a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455
+- The link to the grades: https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785
 
 ### Implementation
 
