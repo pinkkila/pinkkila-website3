@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network attacks cover</title>
+<!--
+  Helper page for the network-attacks cover image. It is not part of the website.
+
+  How to use:
+  1. Open this file in Chrome.
+  2. DevTools > device toolbar > "Responsive", 1280 x 720, DPR 2.
+  3. "Capture screenshot" and save it as assets/projects/network-attacks/cover.png.
+
+  The values are copied from the Wireshark screenshot img/h5-lab/img_9.png of the report
+  h5-lab.md, "Task 2: MITM Attack Using ARP Cache Poisoning" (an emulated mininet network).
+  The picture shows frames 11-18 of the packet list and a part of the details of frame 17.
+  The Length column and some detail rows are left out, so it is marked as an excerpt.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    --background: #09090b; /* zinc-950, the website background */
+    --card: #18181b;       /* zinc-900 */
+    --border: rgb(255 255 255 / 0.1);
+    --foreground: #fafafa; /* zinc-50 */
+    --muted: #a1a1aa;      /* zinc-400 */
+  }
+
+  html, body { height: 100%; margin: 0; }
+  body { overflow: hidden; background: var(--background); }
+
+  /* The picture is designed at 1280 x 720 and scaled to fit the window. */
+  #stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    box-sizing: border-box;
+    padding: 40px;
+    transform-origin: top left;
+  }
+
+  .panel {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--foreground);
+    font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+
+  .line { min-height: 1.6em; white-space: pre; }
+  .divider { height: 1px; margin: 18px 0; background: var(--border); }
+
+  .muted { color: var(--muted); }
+  .strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="panel">
+
+    <div class="title"><span>arp-poison.pcapng</span><span>excerpt</span></div>
+
+    <!-- Packet list -->
+    <div class="line muted">No.  Time          Source             Destination        Protocol  Info</div>
+    <div class="line"> 11  6.267870786   00:00:00_00:00:03  00:00:00_00:00:01  ARP       10.0.0.2 is at 00:00:00:00:00:03</div>
+    <div class="line"> 12  6.299763183   00:00:00_00:00:03  00:00:00_00:00:02  ARP       10.0.0.1 is at 00:00:00:00:00:03</div>
+    <div class="line"> 13  8.331824969   00:00:00_00:00:03  00:00:00_00:00:01  ARP       10.0.0.2 is at 00:00:00:00:00:03</div>
+    <div class="line"> 14  8.363901275   00:00:00_00:00:03  00:00:00_00:00:02  ARP       10.0.0.1 is at 00:00:00:00:00:03</div>
+    <div class="line"> 15  10.399971198  00:00:00_00:00:03  00:00:00_00:00:01  ARP       10.0.0.2 is at 00:00:00:00:00:03</div>
+    <div class="line"> 16  10.431820646  00:00:00_00:00:03  00:00:00_00:00:02  ARP       10.0.0.1 is at 00:00:00:00:00:03</div>
+    <div class="line strong"> 17  12.463875858  00:00:00_00:00:03  00:00:00_00:00:01  ARP       10.0.0.2 is at 00:00:00:00:00:03</div>
+    <div class="line"> 18  12.495841859  00:00:00_00:00:03  00:00:00_00:00:02  ARP       10.0.0.1 is at 00:00:00:00:00:03</div>
+
+    <div class="divider"></div>
+
+    <!-- Details of frame 17 -->
+    <div class="line"><span class="muted">Frame 17:</span> Address Resolution Protocol (reply)</div>
+    <div class="line">    <span class="muted">Sender MAC address:</span> 00:00:00_00:00:03 (00:00:00:00:00:03)</div>
+    <div class="line">    <span class="muted">Sender IP address:</span> 10.0.0.2</div>
+    <div class="line">    <span class="muted">Target MAC address:</span> 00:00:00_00:00:01 (00:00:00:00:00:01)</div>
+    <div class="line">    <span class="muted">Target IP address:</span> 10.0.0.1</div>
+    <div class="line strong">[Duplicate IP address detected for 10.0.0.2 (00:00:00:00:00:03)</div>
+    <div class="line strong"> - also in use by 00:00:00:00:00:02 (frame 16)]</div>
+
+  </div>
+</div>
+
+<script>
+  const stage = document.getElementById("stage");
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    const x = (window.innerWidth - 1280 * scale) / 2;
+    const y = (window.innerHeight - 720 * scale) / 2;
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+</script>
+</body>
+</html>

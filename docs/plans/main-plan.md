@@ -15,7 +15,6 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
-- Project cover images. They are remade in the sizes given under "Project images".
 - One-line summaries for the ten projects. They are written when the project data is created.
 
 ## Colors
@@ -449,11 +448,23 @@ A short page, not a long scroller. It has three parts and nothing else.
 | Kind | How |
 | --- | --- |
 | Web app screenshot | Browser viewport 1280 × 720 at 2× pixel density. In Chrome DevTools: device toolbar, "Responsive", 1280 × 720, DPR 2, "Capture screenshot". |
-| Diagram | Exported on a 16:9 canvas with a dark background. |
-| Code, terminal or JSON output | Screenshot of a 16:9 area with a large font and few lines, so it can be read on a card. |
+| Web app that does not fit 1280 × 720 | "Capture full size screenshot" of the whole page. The picture is scaled down to 1440 px high and centered on a 2560 × 1440 canvas in the app's background color. |
+| Diagram | Drawn or converted to a dark version, on a 16:9 canvas in the site's background color. |
+| Code, terminal or JSON output | The real text, set in Geist Mono on a dark panel with a large font and few lines. A helper page draws it, and the page is captured like a web app screenshot. If lines are left out, the picture says "excerpt". |
 | Phone app | Two or three full phone screens side by side on a 16:9 dark canvas. |
 
-- Existing screenshots are not cropped to 16:9. They are remade, because cropping cuts off different parts of each image. The current images have ratios from 1.0 to 2.0.
+- No cover is cropped to 16:9, because cropping cuts off different parts of each image. A picture with another shape is remade, or scaled down and centered.
+- The helper pages that draw the diagram and text covers are in `docs/covers/`. Each page starts with a comment that tells how to capture it and where its text comes from.
+- The covers of `ci-cd-pipeline-aws`, `vocabulary-practice-app` and `electricity-data-dashboard` were made from existing pictures with one-off scripts, which are not kept.
+- The original pictures are in `docs/drafts/`, which is not in git.
+
+| Helper page | Cover |
+| --- | --- |
+| `docs/covers/bff-diagram.html` | `bff-pattern` |
+| `docs/covers/room-reservation-cover.html` | `room-reservation-api` |
+| `docs/covers/configuration-management-cover.html` | `configuration-management` |
+| `docs/covers/penetration-testing-cover.html` | `penetration-testing` |
+| `docs/covers/network-attacks-cover.html` | `network-attacks` |
 
 **More screenshots on a project page:**
 - They can have any ratio and are shown in their natural shape.
@@ -503,20 +514,22 @@ A short page, not a long scroller. It has three parts and nothing else.
 | REST API and Dashboard exercise | REST API and Dashboard for Electricity Data |
 | AWS GitHub CI/CD Project | CI/CD Pipeline to AWS |
 
-**Cover images to remake:**
+**Cover images:**
 
-| # | Project | Current image | Kind of cover |
-| --- | --- | --- | --- |
-| 1 | Online Store | 3 app screenshots | Web app screenshot. The other two go to "More screenshots". |
-| 2 | BFF | 1 login flow diagram | Diagram |
-| 3 | Substitute Scheduling | 1 app screenshot | Web app screenshot |
-| 4 | Electricity Data Dashboard | 2 app screenshots | Web app screenshot. The other one goes to "More screenshots". |
-| 5 | Room Reservation API | 1 JSON response in a browser | Code, terminal or JSON output |
-| 6 | CI/CD Pipeline | 1 AWS diagram | Diagram |
-| 7 | Vocabulary Practice App | 1 cropped phone screenshot | Phone app |
-| 8 | Palvelinten Hallinta | 1 code screenshot | Code, terminal or JSON output |
-| 9 | Tunkeutumistestaus | 1 terminal screenshot | Code, terminal or JSON output |
-| 10 | Verkkoon tunkeutuminen | 1 Wireshark screenshot | Code, terminal or JSON output. Wireshark is light, so few rows and a large font matter most here. |
+All ten covers are made. Each one is `assets/projects/<slug>/cover.png`, and the files under "More screenshots" are in the same folder.
+
+| # | Project | Cover shows | Kind of cover | More screenshots |
+| --- | --- | --- | --- | --- |
+| 1 | Online Store | A product category page with the price filter and sorting | Web app screenshot | `front-page.png`, `cart.png` |
+| 2 | BFF | The login flow as a sequence diagram | Diagram | |
+| 3 | Substitute Scheduling | The day view with an absence and two open visits. The app has no dark theme, so this cover is light. | Web app screenshot | `select-substitute.png`, `log.png` |
+| 4 | Electricity Data Dashboard | The whole daily statistics page: filters, table and paging | Web app that does not fit 1280 × 720 | `chart.png` |
+| 5 | Room Reservation API | A `POST` request and its `409 Conflict` response | Code, terminal or JSON output | |
+| 6 | CI/CD Pipeline | The AWS architecture diagram | Diagram | |
+| 7 | Vocabulary Practice App | Two phone screens: the normal game and the ChatGPT game | Phone app | |
+| 8 | Palvelinten Hallinta | An excerpt of a Salt state file | Code, terminal or JSON output | |
+| 9 | Tunkeutumistestaus | An excerpt of an `ffuf` terminal session against a practice target | Code, terminal or JSON output | |
+| 10 | Verkkoon tunkeutuminen | An excerpt of an ARP poisoning capture from an emulated network | Code, terminal or JSON output | |
 
 **Content:**
 - The description and tech list of each project are taken from the current site.

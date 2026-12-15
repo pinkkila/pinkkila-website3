@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFF login flow diagram</title>
+<!--
+  Helper page for the bff-pattern cover image. It is not part of the website.
+
+  How to use:
+  1. Open this file in Chrome.
+  2. DevTools > device toolbar > "Responsive", 1280 x 720, DPR 2.
+  3. "Capture screenshot" and save it as assets/projects/bff-pattern/cover.png.
+
+  The diagram always scales to fit the window, so the result is 2560 x 1440 px.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #09090b; /* zinc-950, the website background */
+  }
+  .mermaid { visibility: hidden; }
+  .mermaid[data-processed] { visibility: visible; }
+</style>
+</head>
+<body>
+<pre class="mermaid">
+sequenceDiagram
+    actor Browser
+    participant BFF
+    participant AS as Authorization server
+    participant RS as Resource server
+    Browser ->> BFF: Login button navigates the page to the BFF
+    BFF -->> Browser: Redirect to the authorization endpoint with PKCE challenge, state and nonce
+    Browser ->> AS: User signs in and gives consent
+    AS -->> Browser: Redirect back to the BFF with an authorization code
+    Browser ->> BFF: Authorization code
+    BFF ->> AS: Exchange code, client secret and PKCE verifier
+    AS -->> BFF: Access, refresh and ID tokens
+    BFF -->> Browser: Redirect to the SPA with an HttpOnly session cookie
+    Note over Browser, BFF: The access and refresh tokens stay on the BFF
+    Browser ->> BFF: fetch /api/messages with the session cookie
+    BFF ->> RS: GET /messages with the Bearer access token
+    RS -->> BFF: JSON response
+    BFF -->> Browser: JSON response
+</pre>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+  // Space left empty around the diagram, in CSS pixels.
+  const PADDING = 48;
+
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'Lato, "Helvetica Neue", Arial, sans-serif',
+      fontSize: "16px",
+      background: "#09090b",
+      primaryColor: "#18181b",       // zinc-900
+      primaryTextColor: "#fafafa",   // zinc-50
+      primaryBorderColor: "#52525b", // zinc-600
+      lineColor: "#a1a1aa",          // zinc-400
+      textColor: "#fafafa",
+      actorBkg: "#18181b",
+      actorBorder: "#52525b",
+      actorTextColor: "#fafafa",
+      actorLineColor: "#3f3f46",     // zinc-700
+      signalColor: "#a1a1aa",
+      signalTextColor: "#fafafa",
+      noteBkgColor: "#27272a",       // zinc-800
+      noteBorderColor: "#52525b",
+      noteTextColor: "#fafafa",
+    },
+    // Boxes a little wider than the default 150, so "Authorization server" has room.
+    sequence: { mirrorActors: false, width: 180 },
+  });
+
+  // Wait for Lato, so that Mermaid measures the text in the right font.
+  try {
+    await Promise.all([
+      document.fonts.load('400 16px "Lato"'),
+      document.fonts.load('700 16px "Lato"'),
+    ]);
+  } catch {
+    // The fallback font is used.
+  }
+
+  await mermaid.run({ querySelector: ".mermaid" });
+
+  const svg = document.querySelector(".mermaid svg");
+  const box = svg.viewBox.baseVal;
+
+  function fit() {
+    const scale = Math.min(
+      (window.innerWidth - 2 * PADDING) / box.width,
+      (window.innerHeight - 2 * PADDING) / box.height,
+    );
+    svg.style.maxWidth = "none";
+    svg.setAttribute("width", box.width * scale);
+    svg.setAttribute("height", box.height * scale);
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+</script>
+</body>
+</html>

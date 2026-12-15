@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Reservation API cover</title>
+<!--
+  Helper page for the room-reservation-api cover image. It is not part of the website.
+
+  How to use:
+  1. Open this file in Chrome.
+  2. DevTools > device toolbar > "Responsive", 1280 x 720, DPR 2.
+  3. "Capture screenshot" and save it as assets/projects/room-reservation-api/cover.png.
+
+  The request and the response below are written from the project's source code
+  (GlobalExceptionHandler, ErrorType). Compare them with a real run before publishing.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    --background: #09090b; /* zinc-950, the website background */
+    --card: #18181b;       /* zinc-900 */
+    --border: rgb(255 255 255 / 0.1);
+    --foreground: #fafafa; /* zinc-50 */
+    --muted: #a1a1aa;      /* zinc-400 */
+    --error: #ff6467;      /* red-400, the website's error color */
+  }
+
+  html, body { height: 100%; margin: 0; }
+  body { overflow: hidden; background: var(--background); }
+
+  /* The picture is designed at 1280 x 720 and scaled to fit the window. */
+  #stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    box-sizing: border-box;
+    padding: 40px;
+    transform-origin: top left;
+  }
+
+  .panel {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--foreground);
+    font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 20px;
+    line-height: 1.7;
+  }
+
+  .first-line { font-size: 30px; font-weight: 700; line-height: 1.3; }
+  .header { color: var(--muted); }
+  .body { margin-top: 18px; }
+
+  /* A long line continues on the next row, indented. */
+  .line {
+    padding-left: 4ch;
+    text-indent: -4ch;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .divider { height: 1px; margin: 34px 0; background: var(--border); }
+
+  .muted { color: var(--muted); }
+  .error { color: var(--error); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="panel">
+
+    <!-- Request -->
+    <div class="first-line">POST /api/reservations</div>
+    <div class="header">Content-Type: application/json</div>
+    <div class="body">
+      <div class="line">{ <span class="muted">"roomId":</span> 1, <span class="muted">"startTime":</span> "2027-01-26T10:30:00Z", <span class="muted">"endTime":</span> "2027-01-26T11:30:00Z" }</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Response -->
+    <div class="first-line"><span class="muted">HTTP/1.1</span> <span class="error">409 Conflict</span></div>
+    <div class="header">Content-Type: application/problem+json</div>
+    <div class="body">
+      <div class="line">{</div>
+      <div class="line">  <span class="muted">"type":</span> "urn:room-reservation-api:overlapping-reservation",</div>
+      <div class="line">  <span class="muted">"title":</span> "Overlapping Reservation",</div>
+      <div class="line">  <span class="muted">"status":</span> 409,</div>
+      <div class="line">  <span class="muted">"detail":</span> "The room is already reserved for the requested time period.",</div>
+      <div class="line">  <span class="muted">"instance":</span> "/api/reservations"</div>
+      <div class="line">}</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const stage = document.getElementById("stage");
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    const x = (window.innerWidth - 1280 * scale) / 2;
+    const y = (window.innerHeight - 720 * scale) / 2;
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+</script>
+</body>
+</html>
