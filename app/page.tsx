@@ -1,6 +1,10 @@
+import Image from "next/image"
+
+import { projects } from "@/lib/projects"
 import { Button } from "@/components/ui/button"
 
-// Temporary test page for the colors and fonts (build phase 1).
+// Temporary test page for the colors, the fonts and the project data
+// (build phases 1 and 4).
 // Phase 6 replaces it with Home.
 export default function Page() {
   return (
@@ -54,6 +58,29 @@ export default function Page() {
             Secondary text on a card.
           </p>
         </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-2xl font-bold">Project data</h2>
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <li key={project.slug} className="flex flex-col gap-2">
+              <Image
+                src={project.cover.src}
+                alt={project.cover.alt}
+                placeholder="blur"
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="rounded-xl border border-border"
+              />
+              <p className="font-bold">{project.title}</p>
+              <p className="text-sm text-muted-foreground">{project.summary}</p>
+              <p className="text-sm text-muted-foreground">
+                {project.group} · {project.tech.slice(0, 4).join(", ")}
+                {project.tech.length > 4 ? ` +${project.tech.length - 4}` : ""}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )

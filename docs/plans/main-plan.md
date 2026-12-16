@@ -35,7 +35,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 1 | Foundation: colors, fonts, `next.config.ts`, theming removed | Colors, Fonts, Cache and loading | Done |
 | 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | Done |
 | 3 | Layout shell: header, mobile menu, footer, skip link, footer year, `lib/navigation.ts` | Header and footer, Cache and loading | Done |
-| 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | |
+| 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | Done |
 | 5 | Project card, Projects page, project page, pending pulse | Pages, Cache and loading | |
 | 6 | Home | Pages | |
 | 7 | About | Pages | |
@@ -48,7 +48,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 - Each phase is one commit.
 - A decision made during a phase (for example spacing or the look of a badge) is written back to the section it belongs to.
 
-**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors, fonts, logo and icons. Phase 6 replaces it with Home.
+**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors, the fonts and a grid of the ten projects from `lib/projects.ts`. Phase 6 replaces it with Home.
 
 ## Colors
 
@@ -474,6 +474,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 
 **Project data:**
 - All projects are typed data in one file, `lib/projects.ts`. There is no MDX.
+- The same file has the functions that pages use: `getProject`, `getProjectsByGroup`, `getSelectedProjects` and `getAdjacentProjects`. The first project has no previous project and the last one has no next project.
 - The order of the projects in the file is the order inside each group on the Projects page.
 - The order of a project's tech list matters: the first four are shown on its card.
 
@@ -601,7 +602,7 @@ All ten covers are made. Each one is `assets/projects/<slug>/cover.png`, and the
 From top to bottom:
 
 **1. Intro**
-- The profile text from the CV.
+- The profile text from the CV. On the site it follows the wording rule of the project texts: no comma before "and" in a list.
 
 **2. My path**
 - A timeline in chronological order, oldest first, with a short story for each period.
@@ -634,7 +635,8 @@ From top to bottom:
 - **Image loading:** the cover on a project page and the first row of cards load eagerly (`loading="eager"`). Everything else is lazy. `priority` is deprecated in this Next.js version and is not used.
 - **Page titles:** the root layout sets the title template `%s | pinkkila`. Home sets its full title itself.
 - **Page descriptions:** each page sets `description` in its metadata. A project page takes it from the summary of the project in `generateMetadata`. `app/not-found.tsx` sets only its title.
-- **About content:** the timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`.
+- **About content:** the intro, timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`. Education periods are kept as in the CV, with months.
+- **Copying the texts:** `lib/projects.ts` and `lib/about.ts` were made from the text files with a one-off script, so the texts match the files exactly. The script also checked that every summary is at most 120 characters and that every image file has an alt text. The script is not kept.
 
 ## Cache and loading
 
