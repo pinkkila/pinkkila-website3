@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { education, intro, skillGroups, timeline } from "@/lib/about"
@@ -49,7 +50,16 @@ export default function AboutPage() {
             <div key={group.label} className="flex flex-col gap-1">
               <dt className="text-sm text-muted-foreground">{group.label}</dt>
               <dd className="text-base leading-relaxed md:text-lg">
-                {group.skills.join(", ")}
+                {/* A skill and its comma stay on one line, so a line can
+                    break only between two skills. */}
+                {group.skills.map((skill, index) => (
+                  <Fragment key={skill}>
+                    <span className="whitespace-nowrap">
+                      {skill}
+                      {index < group.skills.length - 1 && ","}
+                    </span>{" "}
+                  </Fragment>
+                ))}
               </dd>
             </div>
           ))}
@@ -57,7 +67,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="education" title="Education">
-        <ul className="flex flex-col gap-10">
+        <ul className="flex flex-col gap-12">
           {education.map((entry) => (
             <li key={entry.school} className="flex flex-col gap-2">
               <p className="text-sm text-muted-foreground">{entry.period}</p>
@@ -67,44 +77,22 @@ export default function AboutPage() {
               <p className="text-base leading-relaxed md:text-lg">
                 {entry.school} · {entry.specialization}
               </p>
-              {entry.notes && (
-                <dl className="mt-2 flex flex-col gap-4">
-                  {entry.notes.map((note) => (
-                    <div key={note.label} className="flex flex-col gap-1">
-                      <dt className="text-sm text-muted-foreground">
-                        {note.label}
-                      </dt>
-                      <dd className="text-base leading-relaxed md:text-lg">
-                        {note.href ? (
-                          <a
-                            href={note.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-md text-primary underline underline-offset-4"
-                          >
-                            {note.text}
-                            <ArrowUpRightIcon
-                              className="ml-1.5 inline size-4"
-                              aria-hidden="true"
-                            />
-                          </a>
-                        ) : (
-                          note.text
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+              {entry.details && (
+                <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {entry.details}
+                </p>
               )}
               {entry.links && (
-                <ul className="flex flex-col">
+                // A link is 44 px tall, so its text has empty space above it.
+                // The negative margin takes that space back.
+                <ul className="-mt-3 flex flex-wrap gap-x-6">
                   {entry.links.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-primary underline underline-offset-4 md:text-lg"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-primary underline underline-offset-4 md:text-base"
                       >
                         {link.label}
                         <ArrowUpRightIcon

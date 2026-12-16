@@ -657,15 +657,21 @@ From top to bottom:
 - One more group: Languages, with "Finnish (native)" and "English (fluent)".
 - The skills of a group are one line of plain text, separated by commas. Badges are not used here: with 34 skills they made a ragged block, and elsewhere on the site a badge means "tech used in this project".
 - The label is `text-sm text-muted-foreground`, like the years in "My path". The skills are in the long text style.
+- A skill name is never split over two lines: a line breaks only between two skills, so "TanStack Query" stays together.
 - From 640 px the groups are in two columns. Below that they are in one column.
 
 **4. Education**
 - The three entries from the CV, newest first: Haaga-Helia, Palmgren Conservatory, SAMK.
 - An entry is plain text with no card and no timeline line, so the page has no boxes and Education does not look like a second timeline.
-- From top to bottom an entry has the period, the degree, then the school and the specialization on one line, then the notes "Thesis" and "Team projects".
-- The period is `text-sm text-muted-foreground`, the degree is an `h3` in the sub heading style and the other texts are in the long text style. A note has a label in the same style as a skill group label.
-- In the Haaga-Helia entry the title of the thesis is a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455
-- Below the notes the Haaga-Helia entry has the link "Official study record with grades": https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785
+- From top to bottom an entry has the period, the degree, then the school and the specialization on one line.
+- The period is `text-sm text-muted-foreground`, the degree is an `h3` in the sub heading style, and the line with the school is in the long text style.
+- The entries are 48 px apart.
+- The Haaga-Helia entry has two more parts below the school: a short text and a row of links.
+- The short text is "Thesis on the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect. Scrum Master in team projects."
+- The short text is secondary text: `text-sm md:text-base text-muted-foreground` (14 / 16 px), one size smaller than the line with the school. It stays in the background, so the degrees are easy to tell apart.
+- The text is written for the site and is shorter than the CV. It tells the topic of the thesis and not its title, because the thesis has only a Finnish title. The labels "Thesis" and "Team projects" of the CV are not used: as labelled notes the details took six lines and hid where the next entry starts.
+- The text has no link and no pink. The thesis is reached from the row of links below it.
+- The row of links has "Thesis (in Finnish)": https://urn.fi/URN:NBN:fi:amk-2026051211455 and "Official study record with grades": https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785. Both open in a new tab. They are pink and underlined like the links of a project page, but in the size of the short text above them: `text-sm md:text-base` (14 / 16 px). Each link is still at least 44 px tall. The row is pulled 12 px up, so the link text sits close under the short text and not a whole empty line below it.
 
 ### Implementation
 
@@ -680,7 +686,7 @@ From top to bottom:
 - **Page metadata:** `lib/metadata.ts` has the function `pageMetadata`. A page gives it a title, a description and its path, and gets the title, the description, the canonical address and the link preview fields. Home, Projects, About and the project page use it.
 - **Page titles:** the root layout sets the title template `%s | pinkkila`, which the not-found page uses. `pageMetadata` writes the full title itself, and Home passes its own full title.
 - **Page descriptions:** each page sets `description` in its metadata. A project page takes it from the summary of the project in `generateMetadata`. `app/not-found.tsx` sets only its title.
-- **About content:** the intro, timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`. Education periods are kept as in the CV, with months.
+- **About content:** the intro, timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`. Education periods are kept as in the CV, with months. The short text of the Haaga-Helia entry is written for the site, see "About".
 - **Copying the texts:** `lib/projects.ts` and `lib/about.ts` were made from the text files with a one-off script, so the texts match the files exactly. The script also checked that every summary is at most 120 characters and that every image file has an alt text. The script is not kept.
 
 ## Cache and loading

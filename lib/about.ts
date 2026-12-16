@@ -1,6 +1,7 @@
 // The content of the About page: intro, "My path", skills and education.
 // The texts are copied from the bio and CV documents. The "My path" stories
-// are used exactly as written there.
+// are used exactly as written there. The details of the newest education
+// entry are written for the site and are shorter than in the CV.
 
 type TimelineEntry = {
   years: string
@@ -20,8 +21,8 @@ type EducationEntry = {
   school: string
   period: string
   specialization: string
-  // A note with an address is shown as a link.
-  notes?: { label: string; text: string; href?: string }[]
+  // One or two sentences about the studies.
+  details?: string
   links?: { label: string; href: string }[]
 }
 
@@ -110,18 +111,13 @@ const education: EducationEntry[] = [
     school: "Haaga-Helia University of Applied Sciences",
     period: "01/2023–05/2026",
     specialization: "Software Development",
-    notes: [
+    details:
+      "Thesis on the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect. Scrum Master in team projects.",
+    links: [
       {
-        label: "Thesis",
-        text: "Implementing a Full-Stack Web Application with the Backend for Frontend Pattern Using OAuth 2.0 and OpenID Connect (in Finnish)",
+        label: "Thesis (in Finnish)",
         href: "https://urn.fi/URN:NBN:fi:amk-2026051211455",
       },
-      {
-        label: "Team projects",
-        text: "Scrum Master in student team projects, facilitating sprint planning, daily scrums, reviews and retrospectives.",
-      },
-    ],
-    links: [
       {
         label: "Official study record with grades",
         href: "https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785",
