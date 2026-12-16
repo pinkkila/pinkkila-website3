@@ -13,6 +13,16 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 | 5 | Cache and loading | Decided |
 | 6 | Logo | Decided |
 
+**Content that is ready:**
+
+| Content | Where |
+| --- | --- |
+| Page titles, page descriptions and the not-found text | This plan, "Pages" |
+| "My path" texts for the About page | `docs/bio/bio-text.md` |
+| Intro, skills and education for the About page | `docs/cv/cv-text.md` |
+| Texts of the ten projects | `docs/content/projects-text.md` |
+| Covers and screenshots of the ten projects | `assets/projects/<slug>/` |
+
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
 
@@ -413,7 +423,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 **Project card, from top to bottom:**
 1. Cover image, 16:9.
 2. Title, bold.
-3. One-line summary, at most about 120 characters.
+3. One-line summary, at most 120 characters.
 4. The first four tech badges, and "+N" if the project has more.
 
 - The whole card is one link to the project page.
@@ -422,7 +432,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 **Project page, from top to bottom:**
 1. A link "All projects" back to `/projects`.
 2. Title (`h1`) and the one-line summary.
-3. Buttons: "View live demo" (pink, only if the project has one) and "View on GitHub" (outline). A note such as "desktop only" can follow the live demo button.
+3. Buttons: "View live demo" (pink, only if the project has one) and "View on GitHub" (outline). A note such as "desktop only" or "in Finnish" can follow the live demo button.
 4. Cover image, or a video.
 5. Description: one to three paragraphs.
 6. "What I built": a bullet list. Optional.
@@ -488,7 +498,8 @@ A short page, not a long scroller. It has three parts and nothing else.
 
 **More screenshots on a project page:**
 - They can have any ratio and are shown in their natural shape.
-- Portrait phone screenshots are shown side by side.
+- They are shown one below the other, each at the full width of the page content. No pictures are placed side by side.
+- Phone screens are combined into one picture, as in the cover of the vocabulary app, so that a tall phone screenshot is never shown alone at full width.
 
 **Video:**
 - A project page can have a video. It is 16:9, uses the cover image as its poster, has visible controls and is not downloaded before the visitor presses play.
@@ -509,7 +520,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Full-stack Online Store | `online-store` | `pinkkila/pinkkstore` | | Yes |
 | 2 | Backend for Frontend (BFF) | `bff-pattern` | `pinkkila/bff-pattern` | | |
-| 3 | Substitute Scheduling Demo | `substitute-scheduling` | `pinkkila/shift-cover` | shift-cover.pinkkila.com | Yes |
+| 3 | Substitute Scheduling Demo | `substitute-scheduling` | `pinkkila/shift-cover` | shift-cover.pinkkila.com (in Finnish) | Yes |
 | 4 | REST API and Dashboard for Electricity Data | `electricity-data-dashboard` | `pinkkila/dev-academy-spring-2025-exercise` | dev.pinkkila.com (desktop only) | Yes |
 | 5 | Room Reservation API | `room-reservation-api` | `pinkkila/room-reservation-api` | | |
 | 6 | CI/CD Pipeline to AWS | `ci-cd-pipeline-aws` | `pinkkila/stories` | | |
@@ -665,6 +676,7 @@ A page skeleton would almost never be shown, so it is left out.
 | --- | --- |
 | Project card cover | `(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw` |
 | Cover on a project page | `(min-width: 1152px) 1152px, 100vw` |
+| More screenshots on a project page | `(min-width: 1152px) 1152px, 100vw` |
 
 - The cover on a project page and the first row of cards load eagerly. All other images load lazily.
 - A video has `preload="none"` and the cover image as its poster, so nothing of it is downloaded before play.
