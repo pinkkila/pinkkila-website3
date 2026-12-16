@@ -2,7 +2,7 @@
 
 All text for the ten projects. It is written and reviewed here, and copied into `lib/projects.ts` when the project data is created.
 
-Project 1 was the pilot. All ten projects are written in the same style. The open points are listed at the end of this file.
+Project 1 was the pilot. All ten projects are written in the same style and are approved.
 
 ## Rules
 
@@ -247,7 +247,7 @@ The project was an assignment in which using AI tools and documenting their use 
 - Built endpoints for creating, listing and deleting reservations, with filtering by room, pagination and sorting.
 - Validated the input in the application and backed the rules with database constraints. A PostgreSQL exclusion constraint stops overlapping reservations of the same room.
 - Returned every error as Problem Details (RFC 9457) with its own error type, without exposing internal details.
-- Wrote 47 tests in four layers: unit tests of the service with Mockito, web slice tests of the controller and the error handling with MockMvc, repository tests and full integration tests through HTTP.
+- Wrote tests in four layers: unit tests of the service with Mockito, web slice tests of the controller and the error handling with MockMvc, repository tests and full integration tests through HTTP.
 - Ran the repository and integration tests against a real PostgreSQL database in Testcontainers, so the database constraints are tested as well as the application code.
 - Tested every error response, and edge cases such as a reservation that starts exactly when the previous one ends.
 
@@ -456,13 +456,3 @@ Kali Linux, Wireshark, nmap, mininet, Evilginx2
 | Picture | Alt text |
 | --- | --- |
 | `cover.png` | A Wireshark packet list of an ARP cache poisoning attack, and the details of one packet with a warning about a duplicate IP address. |
-
----
-
-## To confirm
-
-- **Summary of project 2.** New: "An implementation of the IETF's best practice for OAuth 2.0 in browser apps, with React and three Spring Boot services."
-- **Summary of project 3.** New: "Scheduling demo that helps a supervisor rearrange the day when a cleaner is absent, built with agentic coding."
-- **Tests of project 5.** The description has a new paragraph and the list has three new bullets about the tests. The number 47 is the count of test methods in the four test classes today.
-- **Summary and tech of project 8.** The summary now ends with "infrastructure as code on Linux servers", and "Infrastructure as Code" is the first tech name.
-- **Summary of project 1.** The word "Full-stack" moved from the summary to the title, so the two do not repeat it.

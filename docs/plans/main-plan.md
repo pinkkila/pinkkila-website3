@@ -15,7 +15,6 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
-- The last open points of the project texts. They are listed at the end of `docs/content/projects-text.md`.
 
 ## Colors
 
