@@ -33,7 +33,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | Phase | What is built | Sections | Status |
 | --- | --- | --- | --- |
 | 1 | Foundation: colors, fonts, `next.config.ts`, theming removed | Colors, Fonts, Cache and loading | Done |
-| 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | |
+| 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | Done |
 | 3 | Layout shell: header, mobile menu, footer, skip link, footer year | Header and footer, Cache and loading | |
 | 4 | Data: `lib/navigation.ts`, `lib/projects.ts`, `lib/about.ts` | Pages | |
 | 5 | Project card, Projects page, project page, pending pulse | Pages, Cache and loading | |
@@ -48,7 +48,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 - Each phase is one commit.
 - A decision made during a phase (for example spacing or the look of a badge) is written back to the section it belongs to.
 
-**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors and fonts. Phase 6 replaces it with Home.
+**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors, fonts, logo and icons. Phase 6 replaces it with Home.
 
 ## Colors
 
@@ -162,7 +162,7 @@ Resulting `:root`:
 Usage in components:
 
 ```tsx
-<Logo className="text-brand" />                       {/* logo */}
+<Logo />                                              {/* logo, pink by itself */}
 <Button>Explore projects</Button>                     {/* pink, dark text */}
 <Button variant="outline">About me</Button>           {/* neutral */}
 <span className="bg-brand/15 text-brand">Featured</span>
@@ -365,7 +365,7 @@ The same items are used in the header, the mobile menu and the footer.
 
 - **Components:** `components/site-header.tsx`, `components/mobile-menu.tsx`, `components/site-footer.tsx`, rendered in `app/layout.tsx` around `<main>`.
 - **Navigation data:** one shared list of the navigation items and one of the social links, in `lib/navigation.ts`. Header, mobile menu and footer all read from it.
-- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `Menu` and `X`, or the animated three-line button.
+- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx` (`GitHubIcon`, `LinkedInIcon`), with shapes from Simple Icons (CC0). They are hidden from screen readers, so each link needs text or an `aria-label`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `Menu` and `X`, or the animated three-line button.
 - **Internal links:** `next/link`.
 - **Current page:** a small client component reads the path with `usePathname`. If a route has dynamic params that are not listed in `generateStaticParams` and `cacheComponents` is on, that component needs a `Suspense` boundary. This is checked when the project pages are planned.
 - **Scrolled state:** a small client component sets `data-scrolled` on the header when the page is scrolled more than 8 px. All styling is CSS on that attribute.
@@ -777,7 +777,7 @@ export default nextConfig
 | Letter spacing | 0.06em, slightly open |
 | Case | Lowercase |
 | Color | Brand pink `#fc0fc0` (`text-brand`) |
-| Size in the header, mobile header and footer | As Oxanium set at 27 px |
+| Size in the header, mobile header and footer | As Oxanium set at 27 px: 106.57 × 25.38 px |
 
 - The logo is flat. It has no glow, no frame and no decoration.
 - The rest of the site keeps the flat brand pink from the Colors section.
@@ -787,8 +787,10 @@ export default nextConfig
 
 - The logo is an inline SVG in `components/logo.tsx`. The eight letters are paths, made once from Oxanium Semibold with the letter spacing above.
 - Because the letters are shapes, no Oxanium font file is loaded, and the logo cannot flash in a fallback font.
-- The paths use `fill="currentColor"`, so the color comes from `text-brand`.
-- The SVG has `role="img"` and no visible text. The link around it carries the accessible name "pinkkila, home".
+- The paths use `fill="currentColor"`. The component sets `text-brand` itself, so every use is pink without an extra class.
+- The SVG box fits the letters exactly, with no empty space around them. Its default width and height are the size above.
+- The paths were made from the Oxanium variable font in the Google Fonts repository (weight 600, SIL Open Font License), with a one-off script that is not kept.
+- The SVG has `role="img"`, `aria-label="pinkkila"` and no visible text. The label is needed because an image without a name fails accessibility checks. The link around it carries the accessible name "pinkkila, home".
 - The same component is used in the header, the mobile header, the footer and the link preview image.
 
 ### Favicon
@@ -797,6 +799,8 @@ export default nextConfig
 - The "p" is Oxanium Bold.
 - The corner radius is 22% of the square.
 - The "p" is drawn as a shape (an SVG path), not as text, so it does not depend on a font being loaded.
+- The "p" is 67% of the height of the square and is centered in it.
+- The Apple icon is a full pink square without rounded corners and without transparency. iOS rounds the corners itself and shows transparent areas as black.
 
 | File | Size | Used by |
 | --- | --- | --- |

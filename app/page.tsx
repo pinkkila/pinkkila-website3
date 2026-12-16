@@ -1,10 +1,24 @@
+import { GitHubIcon, LinkedInIcon } from "@/components/icons"
+import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 
-// Temporary test page for the colors and fonts (build phase 1).
+// Temporary test page for the colors, fonts, logo and icons (build phases 1-2).
 // Phase 6 replaces it with Home.
 export default function Page() {
   return (
     <main className="mx-auto flex min-h-svh max-w-6xl flex-col gap-10 px-5 py-16">
+      <section className="flex items-center justify-between">
+        <Logo />
+        <div className="flex items-center text-muted-foreground">
+          <span className="flex size-11 items-center justify-center rounded-full hover:bg-muted hover:text-foreground">
+            <GitHubIcon className="size-[22px]" />
+          </span>
+          <span className="flex size-11 items-center justify-center rounded-full hover:bg-muted hover:text-foreground">
+            <LinkedInIcon className="size-[22px]" />
+          </span>
+        </div>
+      </section>
+
       <section className="flex flex-col gap-4">
         <h1 className="text-4xl leading-tight font-black tracking-tight md:text-6xl">
           Petteri Pinkkilä
