@@ -38,7 +38,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | Done |
 | 5 | Project card, tech badge, Projects page, project page, pending pulse | Pages, Cache and loading | Done |
 | 6 | Home | Pages | Done |
-| 7 | About | Pages | |
+| 7 | About | Pages | Done |
 | 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
 | 9 | Vercel preview, "Check after the first deploy", Lighthouse | Cache and loading | |
 
@@ -198,7 +198,7 @@ Lato is not a variable font. Google Fonts offers it only in 100, 300, 400, 700 a
 | --- | --- |
 | `button` | `font-bold`. New sizes `xl` and `icon-xl`, both 44 px. |
 | `badge` | 28 px tall, `text-sm`, `font-normal`. |
-| `card` | The title is `text-xl font-bold`. |
+| `card` | The title is `text-xl font-bold`. Text in a card is `text-base` instead of `text-sm`. |
 | `drawer` | The title is `font-bold`. |
 | `separator` | Nothing. |
 - Emphasis inside text is bold, not italic. If italic is ever needed, Lato 400 italic is added as a real font file instead of letting the browser slant the regular one.
@@ -619,6 +619,9 @@ All ten covers are made. Each one is `assets/projects/<slug>/cover.png`, and the
 
 ### About
 
+- The page title (`h1`) is "About". The sections "My path", "Skills" and "Education" have `h2` headings.
+- From 1024 px a section has its heading in a left column and its content in a right column that is at most 672 px wide. Below 1024 px the heading is above the content. The intro is beside the page title in the same way.
+
 From top to bottom:
 
 **1. Intro**
@@ -627,7 +630,8 @@ From top to bottom:
 **2. My path**
 - A timeline in chronological order, oldest first, with a short story for each period.
 - Each entry has the years, a title and a story of two to four sentences.
-- Layout: one column, at most `max-w-prose` wide, a vertical line on the left with a pink dot at each entry.
+- Layout: one column, a vertical line on the left with a pink dot at each entry.
+- In an entry the years are `text-sm text-muted-foreground`, the title is an `h3` in the sub heading style and the story is in the long text style.
 - The texts are written in `docs/bio/bio-text.md` and are used on the site as written. Nothing is added to them.
 
 | Years | Period | Facts from the CV |
@@ -640,10 +644,12 @@ From top to bottom:
 
 **3. Skills**
 - The groups from the CV, each as a label with a row of text badges: Backend, Frontend & Mobile, Application Security, Testing, Data, Cloud & DevOps, Ways of Working, AI Tools.
-- One more group: Languages (Finnish, native. English, fluent.).
+- One more group: Languages, with the badges "Finnish (native)" and "English (fluent)".
+- From 640 px the label is on the left and its badges on the right. Below that the label is above its badges.
 
 **4. Education**
 - The three entries from the CV, newest first: Haaga-Helia, Palmgren Conservatory, SAMK.
+- Each entry is a shadcn `Card`: the degree as the title, the school and the period below it, then the specialization and the notes "Thesis" and "Team projects".
 - The Haaga-Helia entry has a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455 and to the grades: https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785 
 
 ### Implementation
