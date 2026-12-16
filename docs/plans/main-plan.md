@@ -354,7 +354,28 @@ The same items are used in the header, the mobile menu and the footer.
 | `/about` | About | About \| pinkkila |
 | Anything else | Not found | Page not found \| pinkkila |
 
-- The not-found page has a short message and a pink "Go to home" button.
+**Not-found page:**
+
+| Part | Text |
+| --- | --- |
+| Heading (`h1`) | Page not found |
+| Message | The page you are looking for does not exist or has been moved. |
+| Button | Go to home (pink, goes to `/`) |
+
+**Page descriptions:**
+
+Every page has a short description for search engines. The same text is used as the description in link previews.
+
+| Route | Description |
+| --- | --- |
+| `/` | Portfolio of Petteri Pinkkilä, a full-stack web developer who builds reliable, secure and well-tested web applications with Java, Spring Boot and React. |
+| `/projects` | Projects by Petteri Pinkkilä: web applications with Java, Spring Boot, React and Next.js, a CI/CD pipeline to AWS and course reports on Linux and security. |
+| `/projects/[slug]` | The one-line summary of the project, from `docs/content/projects-text.md`. |
+| `/about` | The background of Petteri Pinkkilä: the path from business studies and music to software development, with skills and education. |
+| Not found | None. Next.js marks a not-found page as `noindex`, so search engines do not list it. |
+
+- A description is one sentence and at most 160 characters, because search engines cut longer ones.
+- The descriptions of Home, Projects and About contain the name "Petteri Pinkkilä", so they fit a search for the name.
 
 ### Home
 
@@ -572,6 +593,7 @@ From top to bottom:
 - **Images:** files are in `assets/projects/<slug>/` and are imported in `lib/projects.ts`. An imported image gives `next/image` its width, height and blur placeholder automatically.
 - **Image loading:** the cover on a project page and the first row of cards load eagerly (`loading="eager"`). Everything else is lazy. `priority` is deprecated in this Next.js version and is not used.
 - **Page titles:** the root layout sets the title template `%s | pinkkila`. Home sets its full title itself.
+- **Page descriptions:** each page sets `description` in its metadata. A project page takes it from the summary of the project in `generateMetadata`. `app/not-found.tsx` sets only its title.
 - **About content:** the timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`.
 
 ## Cache and loading
