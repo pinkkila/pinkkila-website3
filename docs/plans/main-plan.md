@@ -15,7 +15,7 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
-- One-line summaries for the ten projects. They are written when the project data is created.
+- The project texts in `docs/content/projects-text.md`. Project 1 is approved. Projects 2–10 are drafts until their "To confirm" lists are answered.
 
 ## Colors
 
@@ -504,7 +504,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 | 10 | Verkkoon tunkeutuminen ja tiedustelu - Homework Reports | `network-attacks` | `pinkkila/verkkoon-tunkeutuminen` |
 
 - On Home the three selected projects are shown in the order 1, 3, 4.
-- The online store's page has an extra link to the thesis.
+- The BFF project is the project of the thesis, so its page has an extra link to the thesis. The online store's page has no thesis link.
 
 **Titles changed from the current site:**
 
@@ -532,9 +532,9 @@ All ten covers are made. Each one is `assets/projects/<slug>/cover.png`, and the
 | 10 | Verkkoon tunkeutuminen | An excerpt of an ARP poisoning capture from an emulated network | Code, terminal or JSON output | |
 
 **Content:**
-- The description and tech list of each project are taken from the current site.
-- "What I built" bullets are taken from the CV for projects 1, 4 and 6.
-- The one-line summary is new for every project. The current site does not have one.
+- All project texts are written in `docs/content/projects-text.md` and copied to `lib/projects.ts` when the project data is created: summary, description, "What I built", tech list and alt texts.
+- The rules for each text are at the top of that file. The main rule is that each project shows a different skill.
+- The texts start from the current site, the CV and each project's README. "What I built" bullets come from the CV for projects 1, 3, 4 and 6.
 
 ### About
 
