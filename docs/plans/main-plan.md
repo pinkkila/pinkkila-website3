@@ -477,14 +477,19 @@ A short page, not a long scroller. It has three parts and nothing else.
 | From 1024 px (`lg`) | 3 |
 
 **Project card, from top to bottom:**
-1. Cover image, 16:9.
+1. Cover image, 16:9, inside the padding of the card.
 2. Title, bold.
 3. One-line summary, at most 120 characters.
-4. The first four tech badges, and "+N" if the project has more.
+4. The first three tech badges, in one row.
 
 - The card is the shadcn `Card`: the cover image first, then a header with the title and the summary, then a footer with the badges.
+- The cover does not fill the top of the card. It has 24 px of card surface above it and on both sides, the same padding as the text, and its own rounded corners (`rounded-lg`) and 1 px border. Every card then starts with the same frame, whatever its cover shows. A cover that filled the top made each card look different and the grid crowded.
+- The padding makes the cover about 48 px narrower, and the card stays about as tall as before.
 - The whole card is one link to the project page. The link is on the title and is stretched over the card, so a screen reader reads only the title as the link text.
 - A tech badge is the shadcn `Badge` in its `secondary` variant: 28 px tall with `text-sm` text and fully rounded.
+- The badges of a card are always one row, so the cards of a grid row end at the same height. Two rows of badges with a "+N" badge at the end made the cards busy.
+- There is no "+N" badge. Three badges and a "+N" do not fit on one row in the narrowest cards, and the whole tech list is on the project page.
+- The row never wraps. When the third badge does not fit, it is hidden as a whole and the card shows two. This happens in the narrowest cards, for example at 1024 px. The list is as tall as one badge and cuts off what wraps below it.
 - The card uses `bg-card` and a thin outline. On hover the outline gets lighter. Keyboard focus shows the pink ring.
 
 **Project page, from top to bottom:**
@@ -506,7 +511,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 - All projects are typed data in one file, `lib/projects.ts`. There is no MDX.
 - The same file has the functions that pages use: `getProject`, `getProjectsByGroup`, `getSelectedProjects` and `getAdjacentProjects`. The first project has no previous project and the last one has no next project.
 - The order of the projects in the file is the order inside each group on the Projects page.
-- The order of a project's tech list matters: the first four are shown on its card.
+- The order of a project's tech list matters: the first three are shown on its card.
 
 | Field | Required | Used for |
 | --- | --- | --- |
@@ -515,7 +520,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 | `summary` | Yes | Card and page, one line |
 | `description` | Yes | Page, list of paragraphs |
 | `highlights` | No | Page, "What I built" bullets |
-| `tech` | Yes | Card (first four) and page (all) |
+| `tech` | Yes | Card (first three) and page (all) |
 | `cover` | Yes | Card and page, with alt text |
 | `gallery` | No | Page, more screenshots, each with alt text |
 | `github` | Yes | Page, "View on GitHub" |

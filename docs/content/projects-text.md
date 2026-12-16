@@ -13,7 +13,7 @@ These rules were agreed with the pilot.
 | Summary | One sentence, at most 120 characters. It says what the project is and what is notable about it. No "I". |
 | Description | One to three short paragraphs. They say what the project is and why it is built that way. Details go to "What I built". |
 | What I built | Bullets that start with a verb in the past tense. They start from the CV bullets and are reordered or extended where the site stresses something else. Optional. |
-| Tech | Technologies and standards, spelled as in the CV. A method is listed only when it is the subject of the project, such as Infrastructure as Code. Ordered by importance, because the first four are shown on the card. |
+| Tech | Technologies and standards, spelled as in the CV. A method is listed only when it is the subject of the project, such as Infrastructure as Code. Ordered by importance, because the first three are shown on the card. |
 | Alt text | One sentence that says what the picture shows. It does not start with "Image of". |
 
 **Each project shows a different skill.** Two projects do not stress the same thing.

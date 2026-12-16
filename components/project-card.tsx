@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-const CARD_TECH_COUNT = 4
+const CARD_TECH_COUNT = 3
 
 // The card of a project, on Home and on the Projects page. The link is on the
 // title and is stretched over the whole card, so the whole card is one link
@@ -26,21 +26,24 @@ function ProjectCard({
   eager?: boolean
 }) {
   const shownTech = project.tech.slice(0, CARD_TECH_COUNT)
-  const hiddenTechCount = project.tech.length - shownTech.length
 
   return (
     <Card
       data-pending-scope
       className="relative h-full transition-shadow hover:ring-foreground/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
     >
-      <Image
-        src={project.cover.src}
-        alt={project.cover.alt}
-        placeholder="blur"
-        loading={eager ? "eager" : "lazy"}
-        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        className="aspect-video w-full border-b object-cover"
-      />
+      {/* The cover is inside the padding of the card, so every card has the
+          same frame around its picture. */}
+      <div className="px-(--card-spacing)">
+        <Image
+          src={project.cover.src}
+          alt={project.cover.alt}
+          placeholder="blur"
+          loading={eager ? "eager" : "lazy"}
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="aspect-video w-full rounded-lg border object-cover"
+        />
+      </div>
       <CardHeader>
         <CardTitle>
           <h3>
@@ -59,19 +62,18 @@ function ProjectCard({
         <CardDescription>{project.summary}</CardDescription>
       </CardHeader>
       <CardFooter className="mt-auto">
-        <ul aria-label="Tech" className="flex flex-wrap gap-2">
+        {/* The badges are always one row. The list is as tall as one badge,
+            so a badge that does not fit wraps to a second row and is cut off
+            as a whole. */}
+        <ul
+          aria-label="Tech"
+          className="flex h-7 flex-wrap gap-2 overflow-hidden"
+        >
           {shownTech.map((tech) => (
             <li key={tech}>
               <TechBadge>{tech}</TechBadge>
             </li>
           ))}
-          {hiddenTechCount > 0 && (
-            <li>
-              <TechBadge aria-label={`and ${hiddenTechCount} more`}>
-                +{hiddenTechCount}
-              </TechBadge>
-            </li>
-          )}
         </ul>
       </CardFooter>
     </Card>

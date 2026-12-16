@@ -42,7 +42,7 @@ type Project = {
   description: string[]
   // The "What I built" bullets.
   highlights?: string[]
-  // The order matters: the first four are shown on the card.
+  // The order matters: the first three are shown on the card.
   tech: string[]
   // Always 16:9. Used on the card and at the top of the project page.
   cover: ProjectImage
