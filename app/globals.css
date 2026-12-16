@@ -112,6 +112,8 @@ a:has([data-link-pending]):not([data-pending-scope] a),
   }
   body {
     @apply bg-background text-foreground;
+    /* The drawer overlay needs a positioned body on iOS Safari. */
+    position: relative;
   }
   html {
     @apply font-sans;

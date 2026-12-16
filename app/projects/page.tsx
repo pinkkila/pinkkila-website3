@@ -1,4 +1,5 @@
 import { getProjectsByGroup, projectGroups } from "@/lib/projects"
+import { cn } from "@/lib/utils"
 import { ProjectCard } from "@/components/project-card"
 
 // The first row of the first group is visible at once on desktop.
@@ -20,7 +21,7 @@ export default function ProjectsPage() {
               is only for screen readers. */}
           <h2
             id={`group-${group.id}`}
-            className={groupIndex === 0 ? "sr-only" : "text-2xl font-bold"}
+            className={cn(groupIndex === 0 ? "sr-only" : "text-2xl font-bold")}
           >
             {group.heading}
           </h2>

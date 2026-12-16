@@ -9,10 +9,15 @@ import {
   projects,
   type Project,
 } from "@/lib/projects"
+import { cn } from "@/lib/utils"
 import { GitHubIcon } from "@/components/icons"
 import { LinkPending } from "@/components/link-pending"
 import { TechBadge } from "@/components/tech-badge"
 import { buttonVariants } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+
+// The buttons that are links use `buttonVariants` on an <a>, as the shadcn
+// docs say: a Base UI `Button` would give the link the role "button".
 
 // Every project page is built ahead of time.
 export function generateStaticParams() {
@@ -62,7 +67,7 @@ export default async function ProjectPage({
                 className={buttonVariants({ size: "xl" })}
               >
                 View live demo
-                <ArrowUpRight aria-hidden="true" />
+                <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
               </a>
             )}
             <a
@@ -71,7 +76,7 @@ export default async function ProjectPage({
               rel="noopener noreferrer"
               className={buttonVariants({ variant: "outline", size: "xl" })}
             >
-              <GitHubIcon />
+              <GitHubIcon data-icon="inline-start" />
               View on GitHub
             </a>
           </div>
@@ -171,10 +176,9 @@ export default async function ProjectPage({
         </section>
       )}
 
-      <nav
-        aria-label="More projects"
-        className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
-      >
+      <Separator />
+
+      <nav aria-label="More projects" className="grid gap-4 sm:grid-cols-2">
         {previous && <AdjacentLink project={previous} direction="previous" />}
         {next && <AdjacentLink project={next} direction="next" />}
       </nav>
@@ -194,9 +198,10 @@ function AdjacentLink({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`group flex min-h-11 flex-col gap-1 rounded-md ${
+      className={cn(
+        "group flex min-h-11 flex-col gap-1 rounded-md",
         isNext ? "sm:col-start-2 sm:items-end sm:text-right" : "sm:col-start-1"
-      }`}
+      )}
     >
       <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
         {!isNext && <ArrowLeft className="size-4" aria-hidden="true" />}

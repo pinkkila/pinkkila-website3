@@ -4,6 +4,13 @@ import Link from "next/link"
 import type { Project } from "@/lib/projects"
 import { LinkPending } from "@/components/link-pending"
 import { TechBadge } from "@/components/tech-badge"
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 const CARD_TECH_COUNT = 4
 
@@ -22,9 +29,9 @@ function ProjectCard({
   const hiddenTechCount = project.tech.length - shownTech.length
 
   return (
-    <article
+    <Card
       data-pending-scope
-      className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-white/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
+      className="relative h-full transition-shadow hover:ring-foreground/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
     >
       <Image
         src={project.cover.src}
@@ -32,20 +39,24 @@ function ProjectCard({
         placeholder="blur"
         loading={eager ? "eager" : "lazy"}
         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        className="aspect-video w-full border-b border-border object-cover"
+        className="aspect-video w-full border-b object-cover"
       />
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="text-xl leading-tight font-bold">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="outline-none after:absolute after:inset-0"
-          >
-            {project.title}
-            <LinkPending />
-          </Link>
-        </h3>
-        <p className="text-base text-muted-foreground">{project.summary}</p>
-        <ul aria-label="Tech" className="mt-auto flex flex-wrap gap-2 pt-2">
+      <CardHeader>
+        <CardTitle>
+          <h3>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="outline-none after:absolute after:inset-0"
+            >
+              {project.title}
+              <LinkPending />
+            </Link>
+          </h3>
+        </CardTitle>
+        <CardDescription>{project.summary}</CardDescription>
+      </CardHeader>
+      <CardFooter className="mt-auto">
+        <ul aria-label="Tech" className="flex flex-wrap gap-2">
           {shownTech.map((tech) => (
             <li key={tech}>
               <TechBadge>{tech}</TechBadge>
@@ -59,8 +70,8 @@ function ProjectCard({
             </li>
           )}
         </ul>
-      </div>
-    </article>
+      </CardFooter>
+    </Card>
   )
 }
 

@@ -42,6 +42,8 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
 | 9 | Vercel preview, "Check after the first deploy", Lighthouse | Cache and loading | |
 
+After phase 5 the mobile menu was changed to the shadcn `Drawer`, and the tech badge and project card were changed to the shadcn `Badge` and `Card`.
+
 **Rules for every phase:**
 - Before code is written, the matching guide in `node_modules/next/dist/docs/` is read, because this Next.js version differs from older ones.
 - A phase is done when `pnpm lint`, `pnpm typecheck` and `pnpm build` pass and the result has been looked at in the browser.
@@ -192,6 +194,15 @@ Lato is not a variable font. Google Fonts offers it only in 100, 300, 400, 700 a
 - Only `font-normal`, `font-bold` and `font-black` are used.
 - `font-medium` (500) and `font-semibold` (600) are never used, because Lato has no such weights. The browser would show `font-medium` as Regular and `font-semibold` as Bold.
 - shadcn components come with `font-medium`. When a component is added, its `font-medium` is changed to `font-bold` or `font-normal`. `components/ui/button.tsx` gets `font-bold`.
+- A shadcn component that comes with `text-xs` is changed to `text-sm`, because of the 14 px minimum below.
+
+| shadcn component | Changed in its file |
+| --- | --- |
+| `button` | `font-bold`. New sizes `xl` and `icon-xl`, both 44 px. |
+| `badge` | 28 px tall, `text-sm`, `font-normal`. |
+| `card` | The title is `text-xl font-bold`. |
+| `drawer` | The title is `font-bold`. |
+| `separator` | Nothing. |
 - Emphasis inside text is bold, not italic. If italic is ever needed, Lato 400 italic is added as a real font file instead of letting the browser slant the regular one.
 
 ### Sizes
@@ -308,7 +319,7 @@ The same items are used in the header, the mobile menu and the footer.
 | --- | --- |
 | Logo | Hamburger button |
 
-- The hamburger button is 44 px and turns into an X when the menu is open.
+- The hamburger button is 44 px.
 
 **Navigation link states:**
 
@@ -325,20 +336,23 @@ The same items are used in the header, the mobile menu and the footer.
 ### Mobile menu
 
 **Decisions:**
-- The menu covers the whole screen, with the page background color. Its top row has the logo and the X button and lies exactly over the header, so the header looks unchanged except that the hamburger becomes an X.
-- From top to bottom: Home, Projects, About, then a gap with a 1 px `border-border` line, then GitHub and LinkedIn.
-- Links are `text-muted-foreground` (zinc-400). The current page is `text-foreground`.
+- The menu is a drawer that slides in from the right edge, built with the shadcn `Drawer` component. It was chosen because it can be closed with a swipe.
+- The drawer is a rounded panel, 75% of the screen wide, with a small gap to the screen edges. The page behind it is dimmed and blurred.
+- Its top row has the title "Menu" and an X button.
+- From top to bottom: Home, Projects, About, then a separator line, then GitHub and LinkedIn.
 - Home, Projects and About are large text links: 22 px bold, each row at least 60 px tall and full width.
 - GitHub and LinkedIn are rows with icon and text, 18 px, at least 56 px tall, with a "↗" at the right edge to show that they leave the site.
+- Links are `text-muted-foreground` (zinc-400). The current page is `text-foreground`.
 - The current page is marked with a 3 px pink bar on the left edge of its row.
+- The hamburger button stays a hamburger. It is behind the dimmed layer while the menu is open.
 
 **Behavior:**
-- It opens and closes with a 200 ms fade and a small slide.
-- It closes when a link is tapped, when the X is tapped, and on Escape.
+- It opens and closes with the slide animation of the drawer.
+- It closes with a swipe to the right, a tap on the dimmed page, the X button, Escape and a tap on a link.
+- A swipe closes it when it is long enough or fast enough. A short, slow swipe lets the panel snap back.
 - It closes if the window becomes 768 px or wider.
 - The page behind does not scroll while it is open.
-- When it opens, keyboard focus moves to the X button. Focus stays inside the menu while it is open and returns to the hamburger button when it closes.
-- While the menu is open its top row has a solid background and a bottom border, also at the top of the page.
+- Keyboard focus stays inside the menu while it is open and returns to the hamburger button when it closes.
 
 ### Footer
 
@@ -369,11 +383,11 @@ The same items are used in the header, the mobile menu and the footer.
 - **Navigation data:** one shared list of the navigation items and one of the social links, in `lib/navigation.ts`. Header, mobile menu and footer all read from it. The same file has `isCurrentPage`, which decides the current page.
 - **Shared sizes:** the header height is the CSS variable `--header-height` (72 px). The width and side padding of page content, header and footer is the utility class `page-container`. Both are in `app/globals.css`.
 - **Anchor links:** `<html>` has `scroll-padding-top` of the header height, so a target is not hidden behind the sticky header.
-- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx` (`GitHubIcon`, `LinkedInIcon`), with shapes from Simple Icons (CC0). They are hidden from screen readers, so each link needs text or an `aria-label`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `Menu` and `X`.
+- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx` (`GitHubIcon`, `LinkedInIcon`), with shapes from Simple Icons (CC0). They are hidden from screen readers, so each link needs text or an `aria-label`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `MenuIcon` and `XIcon`.
 - **Internal links:** `next/link`.
 - **Current page:** `components/header-nav.tsx`, a small client component, reads the path with `usePathname`. The mobile menu does the same. If a route has dynamic params that are not listed in `generateStaticParams` and `cacheComponents` is on, that component needs a `Suspense` boundary. This is checked when the project pages are planned.
 - **Scrolled state:** `components/header-frame.tsx`, a small client component, renders the `<header>` element and sets `data-scrolled` on it when the page is scrolled more than 8 px. All styling is CSS on that attribute.
-- **Mobile menu:** built on the Base UI dialog that shadcn uses, as a modal dialog, because it handles focus, Escape and scroll lock. A modal dialog keeps focus inside itself, so the X button must be inside the dialog. That is why the menu has its own top row over the header.
+- **Mobile menu:** the shadcn `Drawer` with `swipeDirection="right"`. It is built on the Base UI drawer, which handles the swipe, focus, Escape and scroll lock. The hamburger and the X are shadcn buttons of the size `icon-xl`. `<body>` has `position: relative`, which the drawer overlay needs on iOS Safari.
 - **Server and client:** the header and footer are server components. Only the current-page marking, the scrolled state, the mobile menu and the footer year are client components.
 
 ## Pages
@@ -456,9 +470,10 @@ A short page, not a long scroller. It has three parts and nothing else.
 3. One-line summary, at most 120 characters.
 4. The first four tech badges, and "+N" if the project has more.
 
+- The card is the shadcn `Card`: the cover image first, then a header with the title and the summary, then a footer with the badges.
 - The whole card is one link to the project page. The link is on the title and is stretched over the card, so a screen reader reads only the title as the link text.
-- A tech badge is 28 px tall, `bg-secondary` with `text-sm` text and fully rounded.
-- The card uses `bg-card` and `border-border`. On hover the border gets lighter. Keyboard focus shows the pink ring.
+- A tech badge is the shadcn `Badge` in its `secondary` variant: 28 px tall with `text-sm` text and fully rounded.
+- The card uses `bg-card` and a thin outline. On hover the outline gets lighter. Keyboard focus shows the pink ring.
 
 **Project page, from top to bottom:**
 1. A link "All projects" back to `/projects`.
@@ -635,7 +650,8 @@ From top to bottom:
 - **Project pages are static.** `generateStaticParams` returns every slug from `lib/projects.ts`, so all project pages are built ahead of time. This also means the header's `usePathname` needs no `Suspense` boundary.
 - **Shared components:** `components/project-card.tsx` is used on Home and on the Projects page. `components/tech-badge.tsx` is used on Home, cards, project pages and About.
 - **Page spacing:** every page uses the utility class `page-padding` from `app/globals.css`: 40 px above and 80 px below the content on mobile, 64 px and 112 px from 768 px.
-- **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` with the classes from `buttonVariants`.
+- **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` or `<Link>` with the classes from `buttonVariants`. The shadcn docs say not to render a link through `Button`, because Base UI would give the link the role "button".
+- **shadcn components:** a shadcn component is used wherever one fits: `Button`, `Badge`, `Card`, `Drawer` and `Separator` so far. A component is changed in its own file under `components/ui/`, not by overriding its colors or text styles where it is used.
 - **Images:** files are in `assets/projects/<slug>/` and are imported in `lib/projects.ts`. An imported image gives `next/image` its width, height and blur placeholder automatically.
 - **Image loading:** the cover on a project page and the first row of cards load eagerly (`loading="eager"`). Everything else is lazy. `priority` is deprecated in this Next.js version and is not used.
 - **Page titles:** the root layout sets the title template `%s | pinkkila`. Home sets its full title itself.
