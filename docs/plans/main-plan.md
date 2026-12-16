@@ -26,6 +26,30 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
 
+## Build order
+
+The site is built in nine phases, in this order. There is no separate implementation plan: each phase follows the "Implementation" parts of the sections below.
+
+| Phase | What is built | Sections | Status |
+| --- | --- | --- | --- |
+| 1 | Foundation: colors, fonts, `next.config.ts`, theming removed | Colors, Fonts, Cache and loading | Done |
+| 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | |
+| 3 | Layout shell: header, mobile menu, footer, skip link, footer year | Header and footer, Cache and loading | |
+| 4 | Data: `lib/navigation.ts`, `lib/projects.ts`, `lib/about.ts` | Pages | |
+| 5 | Project card, Projects page, project page, pending pulse | Pages, Cache and loading | |
+| 6 | Home | Pages | |
+| 7 | About | Pages | |
+| 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
+| 9 | Vercel preview, "Check after the first deploy", Lighthouse | Cache and loading | |
+
+**Rules for every phase:**
+- Before code is written, the matching guide in `node_modules/next/dist/docs/` is read, because this Next.js version differs from older ones.
+- A phase is done when `pnpm lint`, `pnpm typecheck` and `pnpm build` pass and the result has been looked at in the browser.
+- Each phase is one commit.
+- A decision made during a phase (for example spacing or the look of a badge) is written back to the section it belongs to.
+
+**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors and fonts. Phase 6 replaces it with Home.
+
 ## Colors
 
 ### Decisions
@@ -203,7 +227,6 @@ These sizes are the starting point. They can be adjusted when the pages are desi
      subsets: ["latin"],
      weight: ["400", "700", "900"],
      variable: "--font-lato",
-     fallback: ["system-ui", "sans-serif"],
    })
 
    const geistMono = Geist_Mono({
@@ -222,16 +245,18 @@ These sizes are the starting point. They can be adjusted when the pages are desi
 2. **`app/globals.css`, `@theme inline`:** point Tailwind's font families at the new variables.
 
    ```css
-   --font-sans: var(--font-lato);
-   --font-heading: var(--font-lato);
-   --font-mono: var(--font-geist-mono);
+   --font-sans: var(--font-lato), system-ui, sans-serif;
+   --font-heading: var(--font-lato), system-ui, sans-serif;
+   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
    ```
+
+   The generic fallback fonts are listed here and not in the `fallback` option of `Lato()`. With that option set, `next/font` does not generate the size-adjusted fallback font.
 
 3. **`components/ui/button.tsx`:** change `font-medium` to `font-bold`.
 
 Notes:
 - The `latin` subset contains ä, ö and å, so Finnish names and words render in Lato.
-- `next/font` generates a size-adjusted fallback font, so the page does not jump when Lato finishes loading.
+- `next/font` generates a size-adjusted fallback font ("Lato Fallback", based on Arial), so the page does not jump when Lato finishes loading.
 
 ## Header and footer
 
