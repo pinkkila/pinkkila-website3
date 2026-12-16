@@ -15,7 +15,7 @@ This is the decided plan for the website. Open ideas and questions live in `../d
 
 **Postponed:**
 - Contact email in the footer. It is added once the address is chosen.
-- The project texts in `docs/content/projects-text.md`. Project 1 is approved. Projects 2–10 are drafts until their "To confirm" lists are answered.
+- The last open points of the project texts. They are listed at the end of `docs/content/projects-text.md`.
 
 ## Colors
 
@@ -481,13 +481,13 @@ A short page, not a long scroller. It has three parts and nothing else.
 - Every project has its own page, including the homework reports.
 - The Projects page shows two groups: "Projects" with seven projects, then "Coursework" with the three homework reports.
 - The order inside each group is the order of the current site, which is the order of the tables below.
-- The three projects that are also in the CV use their CV titles.
+- The projects that are also in the CV use the same titles as the CV. The exception is the online store: its site title is "Full-stack Online Store", and the CV gets the same title when it is updated.
 
 **Projects:**
 
 | # | Title | Slug | GitHub repo | Live demo | On Home |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Online Store with BFF Architecture | `online-store` | `pinkkila/pinkkstore` | | Yes |
+| 1 | Full-stack Online Store | `online-store` | `pinkkila/pinkkstore` | | Yes |
 | 2 | Backend for Frontend (BFF) | `bff-pattern` | `pinkkila/bff-pattern` | | |
 | 3 | Substitute Scheduling Demo | `substitute-scheduling` | `pinkkila/shift-cover` | shift-cover.pinkkila.com | Yes |
 | 4 | REST API and Dashboard for Electricity Data | `electricity-data-dashboard` | `pinkkila/dev-academy-spring-2025-exercise` | dev.pinkkila.com (desktop only) | Yes |
@@ -510,7 +510,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 
 | Current site | New site |
 | --- | --- |
-| Webstore | Online Store with BFF Architecture |
+| Webstore | Full-stack Online Store |
 | REST API and Dashboard exercise | REST API and Dashboard for Electricity Data |
 | AWS GitHub CI/CD Project | CI/CD Pipeline to AWS |
 

@@ -2,7 +2,7 @@
 
 All text for the ten projects. It is written and reviewed here, and copied into `lib/projects.ts` when the project data is created.
 
-Project 1 was the pilot and is approved. Projects 2–10 are drafts in the same style. Each has a "To confirm" list.
+Project 1 was the pilot. All ten projects are written in the same style. The open points are listed at the end of this file.
 
 ## Rules
 
@@ -13,7 +13,7 @@ These rules were agreed with the pilot.
 | Summary | One sentence, at most 120 characters. It says what the project is and what is notable about it. No "I". |
 | Description | One to three short paragraphs. They say what the project is and why it is built that way. Details go to "What I built". |
 | What I built | Bullets that start with a verb in the past tense. They start from the CV bullets and are reordered or extended where the site stresses something else. Optional. |
-| Tech | Technologies and standards only, spelled as in the CV. Ordered by importance, because the first four are shown on the card. |
+| Tech | Technologies and standards, spelled as in the CV. A method is listed only when it is the subject of the project, such as Infrastructure as Code. Ordered by importance, because the first four are shown on the card. |
 | Alt text | One sentence that says what the picture shows. It does not start with "Image of". |
 
 **Each project shows a different skill.** Two projects do not stress the same thing.
@@ -22,9 +22,9 @@ These rules were agreed with the pilot.
 | --- | --- | --- |
 | 1 | Online store | A complete product: frontend and API working together |
 | 2 | BFF | Security in depth, built against a standard |
-| 3 | Substitute scheduling | Business rules, testing and delivery, built with AI agents |
+| 3 | Substitute scheduling | Business rules, testing and delivery, built with agentic coding |
 | 4 | Electricity dashboard | Data: SQL, filtering and a layered test suite |
-| 5 | Room reservation API | A small API done carefully: validation, constraints and errors |
+| 5 | Room reservation API | A small API done carefully: validation, constraints, errors and tests |
 | 6 | CI/CD pipeline | Cloud infrastructure and documentation |
 | 7 | Vocabulary app | Mobile development |
 | 8–10 | Coursework | Linux administration and security testing |
@@ -34,10 +34,11 @@ These rules were agreed with the pilot.
 - "OAuth 2.0", not "OAuth2".
 - "The access and refresh tokens stay on the BFF", not "the tokens", because the ID token leaves the BFF at logout.
 - No comma before "and" in a list, as in the Home hero sentence and the bio.
+- "Agentic coding", not "AI coding agents".
 
 ---
 
-## 1. Online Store with BFF Architecture
+## 1. Full-stack Online Store
 
 | Field | Value |
 | --- | --- |
@@ -50,7 +51,7 @@ These rules were agreed with the pilot.
 
 ### Summary
 
-Full-stack online store with a Next.js frontend, a Spring Boot REST API and login with OAuth 2.0 and OpenID Connect.
+Online store with a Next.js frontend, a Spring Boot REST API and login with OAuth 2.0 and OpenID Connect.
 
 ### Description
 
@@ -82,10 +83,6 @@ Java, Spring Boot, Next.js, OAuth 2.0, OpenID Connect, Spring Security, Spring A
 | `front-page.png` | The PinkkStore front page with three banners and the product categories Fruits, Animals and Nature. |
 | `cart.png` | The PinkkStore shopping cart with two products, quantity buttons and the total price. |
 
-### To confirm
-
-- **Title.** "Online Store with BFF Architecture" or a new title, now that the text no longer stresses the BFF.
-
 ---
 
 ## 2. Backend for Frontend (BFF)
@@ -101,7 +98,7 @@ Java, Spring Boot, Next.js, OAuth 2.0, OpenID Connect, Spring Security, Spring A
 
 ### Summary
 
-Thesis project: OAuth 2.0 login for a React app, where the access and refresh tokens never reach the browser.
+An implementation of the IETF's best practice for OAuth 2.0 in browser apps, with React and three Spring Boot services.
 
 ### Description
 
@@ -131,11 +128,6 @@ Java, Spring Security, OAuth 2.0, OpenID Connect, Spring Boot, Spring Authorizat
 | --- | --- |
 | `cover.png` | Sequence diagram of the login flow between the browser, the BFF, the authorization server and the resource server. |
 
-### To confirm
-
-- **Thesis link.** The plan uses the `urn.fi` address. The README of the project uses `https://www.theseus.fi/items/241cb384-f10b-46c3-8ff4-0a3eb0b4cba4`.
-- **Card badges.** The first four are Java, Spring Security, OAuth 2.0 and OpenID Connect, so the card differs from the online store's card.
-
 ---
 
 ## 3. Substitute Scheduling Demo
@@ -151,19 +143,19 @@ Java, Spring Security, OAuth 2.0, OpenID Connect, Spring Boot, Spring Authorizat
 
 ### Summary
 
-Demo that finds substitutes for a cleaning company when a cleaner is absent, built with AI coding agents.
+Scheduling demo that helps a supervisor rearrange the day when a cleaner is absent, built with agentic coding.
 
 ### Description
 
 A demo application that helps a cleaning company's supervisor rearrange the day when a cleaner is absent. Reporting an absence opens the cleaner's visits. For each open visit the app lists the possible substitutes in order of suitability with the reasons, and tells why the other cleaners cannot take it. If nobody can, it suggests the next suitable times. After a visit is reassigned, moved or cancelled, the app drafts a message for the customer.
 
-I built the demo with AI coding agents, Claude Code and JetBrains Air. I wrote the plan and the working rules that the agents followed, and reviewed their output in small, focused changes.
+I built the demo with agentic coding, using Claude Code and JetBrains Air. I wrote the plan and the working rules that the agents followed, and reviewed their output in small, focused changes.
 
 The project was built as an assignment, and all of its data is fictional. The user interface is in Finnish.
 
 ### What I built
 
-- Built the app with AI coding agents (Claude Code and JetBrains Air): wrote the plan and the working rules the agents followed, and reviewed their output in small, focused changes.
+- Built the app with agentic coding (Claude Code and JetBrains Air): wrote the plan and the working rules the agents followed, and reviewed their output in small, focused changes.
 - Built a Spring Boot REST API that ranks the possible substitutes for each open visit, shows the reasons, explains why the other cleaners cannot take it and suggests the next suitable times if nobody can.
 - Prevented double bookings with PostgreSQL exclusion constraints and optimistic locking, and returned errors as Problem Details (RFC 9457) that never expose internal details.
 - Built a React frontend for desktop and mobile with TanStack Query, shadcn/ui and Zod.
@@ -180,11 +172,6 @@ Java, Spring Boot, React, Claude Code, JetBrains Air, Spring Data JDBC, PostgreS
 | `cover.png` | The day view of the scheduling demo after an absence is reported, with two open visits marked in red and listed on the right. |
 | `select-substitute.png` | The dialog of an open visit, with two possible substitutes ranked with reasons and four cleaners who are not available. |
 | `log.png` | The change log of the scheduling demo, with entries for absences, substitutes and moved visits. |
-
-### To confirm
-
-- **Card badges.** The first four are Java, Spring Boot, React and Claude Code. Claude Code is fourth, because working with AI agents is what this project shows.
-- **Live demo note.** "in Finnish" is shown next to the live demo button.
 
 ---
 
@@ -209,7 +196,7 @@ A full-stack app for exploring electricity production, consumption and price dat
 
 The daily statistics are computed in the database. A PostgreSQL view aggregates the hourly data into daily values and finds the longest run of consecutive negative-price hours of each day.
 
-The exercise comes from Solita's Dev Academy. I found it after the application period had ended and completed it as practice.
+The project is my solution to a public coding exercise, which I completed as practice.
 
 ### What I built
 
@@ -229,10 +216,6 @@ Java, Spring Boot, PostgreSQL, React, TypeScript, TanStack Query, Tailwind CSS, 
 | --- | --- |
 | `cover.png` | The daily statistics page of the dashboard, with filters on the left, a table of daily values and paging controls. |
 | `chart.png` | The single-day view of the dashboard, with the totals of the day and a bar chart of the hourly electricity prices. |
-
-### To confirm
-
-- **Solita.** The third paragraph names Solita's Dev Academy, as the README does. The current site does not name it.
 
 ---
 
@@ -255,6 +238,8 @@ Spring Boot REST API for room reservations that rejects overlapping bookings and
 
 A Spring Boot REST API for managing room reservations, built with Spring Data JDBC and PostgreSQL. It creates, lists and deletes reservations, with filtering by room, pagination and sorting. It rejects reservations in the past, reservations that end before they start and overlapping reservations for the same room.
 
+The API is tested in four layers, from unit tests to full integration tests that run through HTTP against a real PostgreSQL database.
+
 The project was an assignment in which using AI tools and documenting their use was part of the task. I developed it with JetBrains Junie and AI Assistant, and the README describes how they were used.
 
 ### What I built
@@ -262,21 +247,19 @@ The project was an assignment in which using AI tools and documenting their use 
 - Built endpoints for creating, listing and deleting reservations, with filtering by room, pagination and sorting.
 - Validated the input in the application and backed the rules with database constraints. A PostgreSQL exclusion constraint stops overlapping reservations of the same room.
 - Returned every error as Problem Details (RFC 9457) with its own error type, without exposing internal details.
-- Tested the API with JUnit and Testcontainers against a real PostgreSQL database.
+- Wrote 47 tests in four layers: unit tests of the service with Mockito, web slice tests of the controller and the error handling with MockMvc, repository tests and full integration tests through HTTP.
+- Ran the repository and integration tests against a real PostgreSQL database in Testcontainers, so the database constraints are tested as well as the application code.
+- Tested every error response, and edge cases such as a reservation that starts exactly when the previous one ends.
 
 ### Tech
 
-Java, Spring Boot, Spring Data JDBC, PostgreSQL, JUnit, Testcontainers, Docker
+Java, Spring Boot, Spring Data JDBC, PostgreSQL, JUnit, Mockito, Testcontainers, Docker
 
 ### Alt texts
 
 | Picture | Alt text |
 | --- | --- |
 | `cover.png` | A POST request to the reservations API and its 409 Conflict response in the Problem Details format. |
-
-### To confirm
-
-- **The bullets are new.** The CV has no bullets for this project. These four are written from the code and the current site.
 
 ---
 
@@ -317,10 +300,6 @@ AWS, GitHub Actions, Docker, OpenID Connect, Spring Boot, PostgreSQL
 | --- | --- |
 | `cover.png` | Architecture diagram of the AWS setup, with an ECS cluster in a VPC that has public, application and data subnets in two availability zones. |
 
-### To confirm
-
-- Nothing. The text comes from the CV and the current site.
-
 ---
 
 ## 7. Vocabulary Practice App
@@ -342,7 +321,7 @@ React Native app for practicing vocabulary, with word lists from CSV files and t
 
 A React Native app for practicing vocabulary in a simple, game-like way. Users import word lists as CSV files and either use their own translations or generate them with the OpenAI API.
 
-The app is built with Expo, stores its data locally in SQLite and is designed for iOS. The styling has a joke in it: the normal game looks plain, and the game looks modern when ChatGPT is turned on.
+The app is built with Expo, stores its data locally in SQLite and is designed for iOS. The styling has a "joke" in it: the normal game looks plain, and the game looks modern when ChatGPT is turned on.
 
 ### What I built
 
@@ -361,11 +340,6 @@ React Native, Expo, TypeScript, SQLite, OpenAI API
 | --- | --- |
 | `cover.png` | Two phone screens of the app: the normal game with grey answer buttons and the ChatGPT game with glowing answer buttons. |
 
-### To confirm
-
-- **The joke.** The sentence about the styling comes from the README. It explains why the two phones in the cover look different.
-- **The bullets are new.** They are written from the current site and the README.
-
 ---
 
 ## 8. Palvelinten Hallinta - Homework Reports
@@ -381,7 +355,7 @@ React Native, Expo, TypeScript, SQLite, OpenAI API
 
 ### Summary
 
-Homework reports from a configuration management course: Linux servers set up with Salt and Vagrant.
+Homework reports from a configuration management course about infrastructure as code on Linux servers.
 
 ### Description
 
@@ -397,17 +371,13 @@ None.
 
 ### Tech
 
-Linux, Salt, Vagrant
+Infrastructure as Code, Linux, Salt, Vagrant
 
 ### Alt texts
 
 | Picture | Alt text |
 | --- | --- |
 | `cover.png` | An excerpt of a Salt state file that copies a JAR file to a server and keeps its systemd service running. |
-
-### To confirm
-
-- **The mini project sentence.** It is new. It is written from the Salt files of the mini project, which install the JDK, PostgreSQL, the resource server, the authorization server and the BFF.
 
 ---
 
@@ -448,10 +418,6 @@ Kali Linux, nmap, ffuf, OWASP ZAP, Metasploit, Hashcat, John the Ripper, mitmpro
 | --- | --- |
 | `cover.png` | A terminal session in which the ffuf tool finds a hidden log file on a local practice target. |
 
-### To confirm
-
-- Nothing new. The text is the current site's text, shortened.
-
 ---
 
 ## 10. Verkkoon tunkeutuminen ja tiedustelu - Homework Reports
@@ -491,13 +457,12 @@ Kali Linux, Wireshark, nmap, mininet, Evilginx2
 | --- | --- |
 | `cover.png` | A Wireshark packet list of an ARP cache poisoning attack, and the details of one packet with a warning about a duplicate IP address. |
 
-### To confirm
-
-- **The grade.** The README says the course grade was 4 out of 5. It is not in the text.
-
 ---
 
-## To confirm for all three coursework projects
+## To confirm
 
-- **"The reports are written in Finnish."** This sentence is new in all three descriptions.
-- **Finnish titles.** The titles are the Finnish course names, as in the plan. The English name is in the first sentence of each description.
+- **Summary of project 2.** New: "An implementation of the IETF's best practice for OAuth 2.0 in browser apps, with React and three Spring Boot services."
+- **Summary of project 3.** New: "Scheduling demo that helps a supervisor rearrange the day when a cleaner is absent, built with agentic coding."
+- **Tests of project 5.** The description has a new paragraph and the list has three new bullets about the tests. The number 47 is the count of test methods in the four test classes today.
+- **Summary and tech of project 8.** The summary now ends with "infrastructure as code on Linux servers", and "Infrastructure as Code" is the first tech name.
+- **Summary of project 1.** The word "Full-stack" moved from the summary to the title, so the two do not repeat it.
