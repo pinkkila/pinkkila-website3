@@ -20,7 +20,8 @@ type EducationEntry = {
   school: string
   period: string
   specialization: string
-  notes?: { label: string; text: string }[]
+  // A note with an address is shown as a link.
+  notes?: { label: string; text: string; href?: string }[]
   links?: { label: string; href: string }[]
 }
 
@@ -113,6 +114,7 @@ const education: EducationEntry[] = [
       {
         label: "Thesis",
         text: "Implementing a Full-Stack Web Application with the Backend for Frontend Pattern Using OAuth 2.0 and OpenID Connect (in Finnish)",
+        href: "https://urn.fi/URN:NBN:fi:amk-2026051211455",
       },
       {
         label: "Team projects",
@@ -120,7 +122,6 @@ const education: EducationEntry[] = [
       },
     ],
     links: [
-      { label: "Thesis", href: "https://urn.fi/URN:NBN:fi:amk-2026051211455" },
       {
         label: "Official study record with grades",
         href: "https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785",

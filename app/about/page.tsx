@@ -2,15 +2,6 @@ import { ArrowUpRightIcon } from "lucide-react"
 
 import { education, intro, skillGroups, timeline } from "@/lib/about"
 import { pageMetadata } from "@/lib/metadata"
-import { TechBadge } from "@/components/tech-badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 
 export const metadata = pageMetadata({
   title: "About",
@@ -53,17 +44,12 @@ export default function AboutPage() {
       </Section>
 
       <Section id="skills" title="Skills">
-        <dl className="flex flex-col gap-5">
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {skillGroups.map((group) => (
-            <div
-              key={group.label}
-              className="grid gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-6"
-            >
-              <dt className="text-base font-bold sm:pt-0.5">{group.label}</dt>
-              <dd className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <TechBadge key={skill}>{skill}</TechBadge>
-                ))}
+            <div key={group.label} className="flex flex-col gap-1">
+              <dt className="text-sm text-muted-foreground">{group.label}</dt>
+              <dd className="text-base leading-relaxed md:text-lg">
+                {group.skills.join(", ")}
               </dd>
             </div>
           ))}
@@ -71,46 +57,54 @@ export default function AboutPage() {
       </Section>
 
       <Section id="education" title="Education">
-        <ul className="flex flex-col gap-6">
+        <ul className="flex flex-col gap-10">
           {education.map((entry) => (
-            <li key={entry.school}>
-              <Card>
-                <CardHeader>
-                  <CardTitle>
-                    <h3>
-                      {entry.field
-                        ? `${entry.degree}, ${entry.field}`
-                        : entry.degree}
-                    </h3>
-                  </CardTitle>
-                  <CardDescription>
-                    {entry.school} · {entry.period}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  <p>{entry.specialization}</p>
-                  {entry.notes && (
-                    <dl className="flex flex-col gap-3">
-                      {entry.notes.map((note) => (
-                        <div key={note.label}>
-                          <dt className="text-muted-foreground">
-                            {note.label}
-                          </dt>
-                          <dd>{note.text}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </CardContent>
-                {entry.links && (
-                  <CardFooter className="flex-wrap gap-x-6">
-                    {entry.links.map((link) => (
+            <li key={entry.school} className="flex flex-col gap-2">
+              <p className="text-sm text-muted-foreground">{entry.period}</p>
+              <h3 className="text-xl leading-tight font-bold">
+                {entry.field ? `${entry.degree}, ${entry.field}` : entry.degree}
+              </h3>
+              <p className="text-base leading-relaxed md:text-lg">
+                {entry.school} · {entry.specialization}
+              </p>
+              {entry.notes && (
+                <dl className="mt-2 flex flex-col gap-4">
+                  {entry.notes.map((note) => (
+                    <div key={note.label} className="flex flex-col gap-1">
+                      <dt className="text-sm text-muted-foreground">
+                        {note.label}
+                      </dt>
+                      <dd className="text-base leading-relaxed md:text-lg">
+                        {note.href ? (
+                          <a
+                            href={note.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-md text-primary underline underline-offset-4"
+                          >
+                            {note.text}
+                            <ArrowUpRightIcon
+                              className="ml-1.5 inline size-4"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          note.text
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {entry.links && (
+                <ul className="flex flex-col">
+                  {entry.links.map((link) => (
+                    <li key={link.href}>
                       <a
-                        key={link.href}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-primary underline underline-offset-4"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-primary underline underline-offset-4 md:text-lg"
                       >
                         {link.label}
                         <ArrowUpRightIcon
@@ -118,10 +112,10 @@ export default function AboutPage() {
                           aria-hidden="true"
                         />
                       </a>
-                    ))}
-                  </CardFooter>
-                )}
-              </Card>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

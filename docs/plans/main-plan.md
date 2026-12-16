@@ -653,20 +653,25 @@ From top to bottom:
 | 2023–2026 | Software development | Business Information Technology, Haaga-Helia, 01/2023–05/2026. Thesis on the BFF pattern. Scrum Master in team projects. |
 
 **3. Skills**
-- The groups from the CV, each as a label with a row of text badges: Backend, Frontend & Mobile, Application Security, Testing, Data, Cloud & DevOps, Ways of Working, AI Tools.
-- One more group: Languages, with the badges "Finnish (native)" and "English (fluent)".
-- From 640 px the label is on the left and its badges on the right. Below that the label is above its badges.
+- The groups from the CV, each as a label with its skills below it: Backend, Frontend & Mobile, Application Security, Testing, Data, Cloud & DevOps, Ways of Working, AI Tools.
+- One more group: Languages, with "Finnish (native)" and "English (fluent)".
+- The skills of a group are one line of plain text, separated by commas. Badges are not used here: with 34 skills they made a ragged block, and elsewhere on the site a badge means "tech used in this project".
+- The label is `text-sm text-muted-foreground`, like the years in "My path". The skills are in the long text style.
+- From 640 px the groups are in two columns. Below that they are in one column.
 
 **4. Education**
 - The three entries from the CV, newest first: Haaga-Helia, Palmgren Conservatory, SAMK.
-- Each entry is a shadcn `Card`: the degree as the title, the school and the period below it, then the specialization and the notes "Thesis" and "Team projects".
-- The Haaga-Helia entry has a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455 and to the grades: https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785 
+- An entry is plain text with no card and no timeline line, so the page has no boxes and Education does not look like a second timeline.
+- From top to bottom an entry has the period, the degree, then the school and the specialization on one line, then the notes "Thesis" and "Team projects".
+- The period is `text-sm text-muted-foreground`, the degree is an `h3` in the sub heading style and the other texts are in the long text style. A note has a label in the same style as a skill group label.
+- In the Haaga-Helia entry the title of the thesis is a link to the thesis: https://urn.fi/URN:NBN:fi:amk-2026051211455
+- Below the notes the Haaga-Helia entry has the link "Official study record with grades": https://opintopolku.fi/koski/opinnot/22696f4880d545bb846a79008840a785
 
 ### Implementation
 
 - **Routes:** `app/page.tsx`, `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx`.
 - **Project pages are static.** `generateStaticParams` returns every slug from `lib/projects.ts`, so all project pages are built ahead of time. This also means the header's `usePathname` needs no `Suspense` boundary.
-- **Shared components:** `components/project-grid.tsx` is the grid of cards on Home and on the Projects page, and it uses `components/project-card.tsx`. `components/tech-badge.tsx` is used on Home, cards, project pages and About.
+- **Shared components:** `components/project-grid.tsx` is the grid of cards on Home and on the Projects page, and it uses `components/project-card.tsx`. `components/tech-badge.tsx` is used on Home, cards and project pages.
 - **Page spacing:** every page uses the utility class `page-padding` from `app/globals.css`: 40 px above and 80 px below the content on mobile, 64 px and 112 px from 768 px.
 - **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` or `<Link>` with the classes from `buttonVariants`. The shadcn docs say not to render a link through `Button`, because Base UI would give the link the role "button".
 - **shadcn components:** a shadcn component is used wherever one fits: `Button`, `Badge`, `Card`, `Drawer` and `Separator` so far. A component is changed in its own file under `components/ui/`, not by overriding its colors or text styles where it is used.
