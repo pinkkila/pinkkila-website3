@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/metadata"
 import { getProjectsByGroup, projectGroups } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 import { ProjectGrid } from "@/components/project-grid"
+
+export const metadata = pageMetadata({
+  title: "Projects",
+  description:
+    "Projects by Petteri Pinkkilä: web applications with Java, Spring Boot, React and Next.js, a CI/CD pipeline to AWS and course reports on Linux and security.",
+  path: "/projects",
+})
 
 // The first row of the first group is visible at once on desktop.
 const EAGER_CARD_COUNT = 3

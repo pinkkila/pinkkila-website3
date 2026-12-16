@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
@@ -9,6 +10,7 @@ import {
   projects,
   type Project,
 } from "@/lib/projects"
+import { pageMetadata } from "@/lib/metadata"
 import { cn } from "@/lib/utils"
 import { GitHubIcon } from "@/components/icons"
 import { LinkPending } from "@/components/link-pending"
@@ -22,6 +24,26 @@ import { Separator } from "@/components/ui/separator"
 // Every project page is built ahead of time.
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }))
+}
+
+// The title is the project title and the description is its summary.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const project = getProject(slug)
+
+  if (!project) {
+    return { title: "Page not found" }
+  }
+
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/projects/${project.slug}`,
+  })
 }
 
 const IMAGE_SIZES = "(min-width: 1152px) 1152px, 100vw"

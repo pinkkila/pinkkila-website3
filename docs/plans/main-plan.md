@@ -39,7 +39,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 5 | Project card, tech badge, Projects page, project page, pending pulse | Pages, Cache and loading | Done |
 | 6 | Home | Pages | Done |
 | 7 | About | Pages | Done |
-| 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
+| 8 | Not-found page, page metadata, link preview image, sitemap and robots file | Pages, Logo | Done |
 | 9 | Vercel preview, "Check after the first deploy", Lighthouse | Cache and loading | |
 
 After phase 5 the mobile menu was changed to the shadcn `Drawer`, and the tech badge and project card were changed to the shadcn `Badge` and `Card`.
@@ -413,6 +413,9 @@ The same items are used in the header, the mobile menu and the footer.
 | Message | The page you are looking for does not exist or has been moved. |
 | Button | Go to home (pink, goes to `/`) |
 
+- The three parts are centered on the page.
+- An address under `/projects/` that is not a project shows the same page with the same title.
+
 **Page descriptions:**
 
 Every page has a short description for search engines. The same text is used as the description in link previews.
@@ -426,6 +429,13 @@ Every page has a short description for search engines. The same text is used as 
 | Not found | None. Next.js marks a not-found page as `noindex`, so search engines do not list it. |
 
 - A description is one sentence and at most 160 characters, because search engines cut longer ones.
+- Link previews use the same title as the browser tab and the same description.
+- Every page states its own address on `www.pinkkila.com` as its canonical address, so search engines list that address and not a Vercel address.
+
+**Sitemap and robots file:**
+- `/sitemap.xml` lists the 13 pages: Home, Projects, the ten project pages and About.
+- `/robots.txt` allows search engines to read every page and points to the sitemap.
+- Both are built ahead of time, from `app/sitemap.ts` and `app/robots.ts`. The sitemap has no dates, because reading the time would make it change on every build.
 - The descriptions of Home, Projects and About contain the name "Petteri Pinkkilä", so they fit a search for the name.
 
 ### Home
@@ -662,7 +672,8 @@ From top to bottom:
 - **shadcn components:** a shadcn component is used wherever one fits: `Button`, `Badge`, `Card`, `Drawer` and `Separator` so far. A component is changed in its own file under `components/ui/`, not by overriding its colors or text styles where it is used.
 - **Images:** files are in `assets/projects/<slug>/` and are imported in `lib/projects.ts`. An imported image gives `next/image` its width, height and blur placeholder automatically.
 - **Image loading:** the cover on a project page and the first row of cards load eagerly (`loading="eager"`). Everything else is lazy. `priority` is deprecated in this Next.js version and is not used.
-- **Page titles:** the root layout sets the title template `%s | pinkkila`. Home sets its full title itself.
+- **Page metadata:** `lib/metadata.ts` has the function `pageMetadata`. A page gives it a title, a description and its path, and gets the title, the description, the canonical address and the link preview fields. Home, Projects, About and the project page use it.
+- **Page titles:** the root layout sets the title template `%s | pinkkila`, which the not-found page uses. `pageMetadata` writes the full title itself, and Home passes its own full title.
 - **Page descriptions:** each page sets `description` in its metadata. A project page takes it from the summary of the project in `generateMetadata`. `app/not-found.tsx` sets only its title.
 - **About content:** the intro, timeline, skills and education are typed data in `lib/about.ts`, copied from `docs/bio/bio-text.md` and `docs/cv/cv-text.md`. Education periods are kept as in the CV, with months.
 - **Copying the texts:** `lib/projects.ts` and `lib/about.ts` were made from the text files with a one-off script, so the texts match the files exactly. The script also checked that every summary is at most 120 characters and that every image file has an alt text. The script is not kept.
@@ -832,7 +843,7 @@ export default nextConfig
 - The SVG box fits the letters exactly, with no empty space around them. Its default width and height are the size above.
 - The paths were made from the Oxanium variable font in the Google Fonts repository (weight 600, SIL Open Font License), with a one-off script that is not kept.
 - The SVG has `role="img"`, `aria-label="pinkkila"` and no visible text. The label is needed because an image without a name fails accessibility checks. The link around it carries the accessible name "pinkkila, home".
-- The same component is used in the header, the mobile header, the footer and the link preview image.
+- The same component is used in the header, the mobile header and the footer. The link preview image uses the same letter shapes.
 
 ### Favicon
 
@@ -856,10 +867,15 @@ export default nextConfig
 - The image is 1200 × 630 px PNG.
 - The same image is used for every page.
 
-| File | Content |
+- The logo is in the top left corner. The name is in Lato Black in the foreground color, and the role is in Lato Bold in the brand pink. All text is drawn as shapes.
+- The image was made with a one-off script that is not kept.
+
+| What | Where |
 | --- | --- |
-| `app/opengraph-image.png` | The image |
-| `app/opengraph-image.alt.txt` | "pinkkila. Petteri Pinkkilä, Full-stack Web Developer." |
+| The image | `public/opengraph-image.png` |
+| Its alt text, "pinkkila. Petteri Pinkkilä, Full-stack Web Developer." | `lib/metadata.ts` |
+
+- The image is not in `app/` as `opengraph-image.png`. Next.js adds an image from that place only to the pages of the same folder level, and a page that sets its own link preview texts loses it. The alt text file next to it was also not picked up. So the image is a normal public file, and `lib/metadata.ts` names it for every page.
 
 - The root layout sets `metadataBase` to `https://www.pinkkila.com`, so the image address in the page is a full URL.
 

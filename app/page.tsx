@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
+import { HOME_TITLE, pageMetadata } from "@/lib/metadata"
 import { getSelectedProjects } from "@/lib/projects"
 import { LinkPending } from "@/components/link-pending"
 import { ProjectGrid } from "@/components/project-grid"
@@ -17,6 +18,14 @@ const mainStack = [
   "AWS",
   "Docker",
 ]
+
+export const metadata = pageMetadata({
+  title: HOME_TITLE,
+  fullTitle: HOME_TITLE,
+  description:
+    "Portfolio of Petteri Pinkkilä, a full-stack web developer who builds reliable, secure and well-tested web applications with Java, Spring Boot and React.",
+  path: "/",
+})
 
 // Home is a short page with three parts: the hero, the main stack and the
 // selected projects.

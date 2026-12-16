@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { education, intro, skillGroups, timeline } from "@/lib/about"
+import { pageMetadata } from "@/lib/metadata"
 import { TechBadge } from "@/components/tech-badge"
 import {
   Card,
@@ -10,6 +11,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "The background of Petteri Pinkkilä: the path from business studies and music to software development, with skills and education.",
+  path: "/about",
+})
 
 // From 1024 px a section has its heading on the left and its content, at most
 // 672 px wide, on the right. Below that the heading is above.
