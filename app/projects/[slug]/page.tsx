@@ -26,6 +26,13 @@ export function generateStaticParams() {
 
 const IMAGE_SIZES = "(min-width: 1152px) 1152px, 100vw"
 
+// The whole page depends on the slug, so it has no part that all project
+// pages share and that could be shown before the slug is known. Opening it is
+// therefore allowed to wait for the page. In practice there is no wait: the
+// links to project pages use `prefetch={true}`, which downloads the whole page
+// ahead of the click.
+export const instant = false
+
 export default async function ProjectPage({
   params,
 }: {
@@ -198,6 +205,7 @@ function AdjacentLink({
   return (
     <Link
       href={`/projects/${project.slug}`}
+      prefetch={true}
       className={cn(
         "group flex min-h-11 flex-col gap-1 rounded-md",
         isNext ? "sm:col-start-2 sm:items-end sm:text-right" : "sm:col-start-1"

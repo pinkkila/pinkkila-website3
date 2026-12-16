@@ -37,7 +37,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 3 | Layout shell: header, mobile menu, footer, skip link, footer year, `lib/navigation.ts` | Header and footer, Cache and loading | Done |
 | 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | Done |
 | 5 | Project card, tech badge, Projects page, project page, pending pulse | Pages, Cache and loading | Done |
-| 6 | Home | Pages | |
+| 6 | Home | Pages | Done |
 | 7 | About | Pages | |
 | 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
 | 9 | Vercel preview, "Check after the first deploy", Lighthouse | Cache and loading | |
@@ -49,8 +49,6 @@ After phase 5 the mobile menu was changed to the shadcn `Drawer`, and the tech b
 - A phase is done when `pnpm lint`, `pnpm typecheck` and `pnpm build` pass and the result has been looked at in the browser.
 - Each phase is one commit.
 - A decision made during a phase (for example spacing or the look of a badge) is written back to the section it belongs to.
-
-**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors and the fonts. Phase 6 replaces it with Home.
 
 ## Colors
 
@@ -439,13 +437,17 @@ A short page, not a long scroller. It has three parts and nothing else.
 - Role: "Full-stack Web Developer", in pink (`text-brand font-bold`).
 - One concrete sentence instead of a motto: "I build reliable, secure and well-tested web applications with Java, Spring Boot and React." The wording can still change.
 - Two buttons: "Explore projects" (pink, goes to `/projects`) and "About me" (outline, goes to `/about`).
+- The role is `text-xl`, and `text-2xl` from 768 px. The sentence is balanced over its lines, so no single word is left alone on the last line.
 
 **2. Main stack**
 - One row of text badges that wraps on mobile: Java, Spring Boot, TypeScript, React, Next.js, PostgreSQL, AWS, Docker.
+- The row has the small label "Main stack" above it, in `text-sm text-muted-foreground`. It is an `h2` for screen readers, but does not look like a section heading.
 
 **3. Selected projects**
 - Three project cards, the same card as on the Projects page.
-- A link "All projects" to `/projects` after the cards.
+- The heading "Selected projects" (`h2`) above the cards.
+- A link "All projects" to `/projects` after the cards, as an outline button.
+- The cards load their images lazily, because they are below the hero.
 - The three projects are the ones marked "On Home" in "Project list".
 
 ### Projects
@@ -648,7 +650,7 @@ From top to bottom:
 
 - **Routes:** `app/page.tsx`, `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx`.
 - **Project pages are static.** `generateStaticParams` returns every slug from `lib/projects.ts`, so all project pages are built ahead of time. This also means the header's `usePathname` needs no `Suspense` boundary.
-- **Shared components:** `components/project-card.tsx` is used on Home and on the Projects page. `components/tech-badge.tsx` is used on Home, cards, project pages and About.
+- **Shared components:** `components/project-grid.tsx` is the grid of cards on Home and on the Projects page, and it uses `components/project-card.tsx`. `components/tech-badge.tsx` is used on Home, cards, project pages and About.
 - **Page spacing:** every page uses the utility class `page-padding` from `app/globals.css`: 40 px above and 80 px below the content on mobile, 64 px and 112 px from 768 px.
 - **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` or `<Link>` with the classes from `buttonVariants`. The shadcn docs say not to render a link through `Button`, because Base UI would give the link the role "button".
 - **shadcn components:** a shadcn component is used wherever one fits: `Button`, `Badge`, `Card`, `Drawer` and `Separator` so far. A component is changed in its own file under `components/ui/`, not by overriding its colors or text styles where it is used.
@@ -665,7 +667,7 @@ From top to bottom:
 
 - **The site is hosted on Vercel.**
 - **Every page is static.** All pages, including the ten project pages, are built ahead of time. No page reads anything when a visitor requests it.
-- **Links are prefetched with Next.js's default behavior:** when a link becomes visible on screen. Hover-only prefetching is not used.
+- **Links are prefetched when they become visible on screen.** Hover-only prefetching is not used. Links to project pages prefetch the whole page, see "Prefetching".
 - **There are no page skeletons.** Loading is shown in two places only: images, and navigation on a slow connection.
 - **There are no third-party scripts:** no analytics, trackers or embeds.
 
@@ -699,7 +701,11 @@ A page skeleton would almost never be shown, so it is left out.
 | A link is hovered or touched | Its prefetch moves to the front of the queue. |
 | A link is clicked | The page is shown from the prefetched copy, without a request and without a full page load. |
 
-- All internal links are `next/link` with the `prefetch` prop left at its default.
+- All internal links are `next/link`.
+- **Links to Home, Projects and About** leave the `prefetch` prop at its default. These pages do not depend on the address, so the default prefetch is the whole page.
+- **Links to a project page** have `prefetch={true}`: the project cards and the previous and next links. With Partial Prefetching the default prefetch is only the part of a route that all its addresses share. A project page has no such part, because everything on it depends on the slug. `prefetch={true}` downloads the whole page of that one project ahead of the click. The pages are static, so this costs no server work.
+- **The project page is allowed to block:** `app/projects/[slug]/page.tsx` has `export const instant = false`. It tells Next.js that this page has no shared part to show first, and it removes the development warning "Next.js encountered URL data during prerendering or a navigation". The other fix for that warning, a `<Suspense>` boundary with a placeholder, is not used: it puts the placeholder into the HTML of every project page, also on a direct visit, and this site has no page skeletons.
+- Measured with 0.8 s of added network delay: without `prefetch={true}` the project page appeared 0.86 s after the click, with it after 0.04 s and without any request.
 - External links (GitHub, LinkedIn, live demos) are plain `<a>` elements and are not prefetched.
 - Prefetching works only in a production build. It is tested with `pnpm build` and `pnpm start`, or on a Vercel preview, not with `pnpm dev`.
 - A prefetched page is reused for 5 minutes, which is the default. The experimental `staleTimes` setting is not used.
@@ -776,14 +782,14 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-- `cacheComponents` and `partialPrefetching` are the recommended defaults for new Next.js apps and are set together. With partial prefetching a link prefetches the static part of its page, which on this site is the whole page.
+- `cacheComponents` and `partialPrefetching` are the recommended defaults for new Next.js apps and are set together. With partial prefetching a link prefetches the part of its page that does not depend on the address. For Home, Projects and About that is the whole page. For a project page it is nothing, which is why those links have `prefetch={true}`.
 - **Pending pulse:** `components/link-pending.tsx`, used inside the navigation links, the project card, the "All projects" link and the previous and next links. It only sets `data-link-pending` while the navigation is pending. The pulse itself is a rule in `app/globals.css`. A project card pulses as a whole.
 - **Build output of the project pages:** all ten are listed as static. The extra line `/projects/[slug]` with the mark "Partial Prerender" is the route for addresses that are not a project, which answer with the not-found page.
 - **Footer year:** the cached function is in `components/site-footer.tsx`, the client component is `components/footer-year.tsx`.
 
 **Check after the first deploy:**
 1. The build output lists every route as static.
-2. In the browser's network panel, clicking a link makes no new page request.
+2. In the browser's network panel, clicking a link makes no new page request. This is checked for a navigation link and for a project card.
 3. Files under `/_next/static/` have `cache-control: public, max-age=31536000, immutable`.
 4. Project images are delivered as AVIF or WebP and at a size close to their shown size.
 5. Lighthouse on mobile meets the target.

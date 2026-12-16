@@ -44,8 +44,11 @@ function ProjectCard({
       <CardHeader>
         <CardTitle>
           <h3>
+            {/* `prefetch={true}` also downloads the content of the project
+                page ahead of the click, not only its shared shell. */}
             <Link
               href={`/projects/${project.slug}`}
+              prefetch={true}
               className="outline-none after:absolute after:inset-0"
             >
               {project.title}

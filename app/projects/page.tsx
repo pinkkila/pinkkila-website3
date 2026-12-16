@@ -1,6 +1,6 @@
 import { getProjectsByGroup, projectGroups } from "@/lib/projects"
 import { cn } from "@/lib/utils"
-import { ProjectCard } from "@/components/project-card"
+import { ProjectGrid } from "@/components/project-grid"
 
 // The first row of the first group is visible at once on desktop.
 const EAGER_CARD_COUNT = 3
@@ -25,16 +25,10 @@ export default function ProjectsPage() {
           >
             {group.heading}
           </h2>
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {getProjectsByGroup(group.id).map((project, index) => (
-              <li key={project.slug}>
-                <ProjectCard
-                  project={project}
-                  eager={groupIndex === 0 && index < EAGER_CARD_COUNT}
-                />
-              </li>
-            ))}
-          </ul>
+          <ProjectGrid
+            projects={getProjectsByGroup(group.id)}
+            eagerCount={groupIndex === 0 ? EAGER_CARD_COUNT : 0}
+          />
         </section>
       ))}
     </div>
