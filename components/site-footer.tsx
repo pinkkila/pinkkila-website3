@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache"
 
 import { navItems, socialLinks } from "@/lib/navigation"
 import { FooterYear } from "@/components/footer-year"
+import { LinkPending } from "@/components/link-pending"
 import { Logo } from "@/components/logo"
 
 // Reading the time is request-time data, so it is cached. The pages stay
@@ -35,6 +36,7 @@ async function SiteFooter() {
                 className="inline-flex min-h-11 items-center rounded-md px-4 text-base text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
+                <LinkPending />
               </Link>
             ))}
           </div>

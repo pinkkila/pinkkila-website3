@@ -72,6 +72,40 @@
   padding-inline: calc(var(--spacing) * 5);
 }
 
+/* The space above and below the content of a page. */
+@utility page-padding {
+  padding-top: calc(var(--spacing) * 10);
+  padding-bottom: calc(var(--spacing) * 20);
+
+  @media (width >= 48rem) {
+    padding-top: calc(var(--spacing) * 16);
+    padding-bottom: calc(var(--spacing) * 28);
+  }
+}
+
+/* Navigation on a slow connection: a link whose page has not appeared about
+   150 ms after the click starts to pulse. `data-link-pending` is set by
+   components/link-pending.tsx. A project card pulses as a whole. */
+@keyframes link-pending {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+a:has([data-link-pending]):not([data-pending-scope] a),
+[data-pending-scope]:has([data-link-pending]) {
+  animation: link-pending 1.2s ease-in-out 150ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a:has([data-link-pending]):not([data-pending-scope] a),
+  [data-pending-scope]:has([data-link-pending]) {
+    animation: none;
+    opacity: 0.6;
+    transition: opacity 0s 150ms;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

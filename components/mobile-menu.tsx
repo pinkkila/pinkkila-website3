@@ -7,6 +7,7 @@ import { Dialog } from "@base-ui/react/dialog"
 import { Menu, X } from "lucide-react"
 
 import { isCurrentPage, navItems, socialLinks } from "@/lib/navigation"
+import { LinkPending } from "@/components/link-pending"
 import { Logo } from "@/components/logo"
 
 const DESKTOP_QUERY = "(min-width: 768px)"
@@ -80,6 +81,7 @@ function MobileMenu() {
                 className="relative flex min-h-15 items-center px-5 text-[22px] font-bold text-muted-foreground -outline-offset-2 aria-[current=page]:text-foreground aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-3 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:bg-brand"
               >
                 {item.label}
+                <LinkPending />
               </Link>
             ))}
             <div className="mt-6 flex flex-col border-t border-border pt-6">

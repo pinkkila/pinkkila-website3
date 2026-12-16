@@ -1,0 +1,212 @@
+import Image from "next/image"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
+
+import {
+  getAdjacentProjects,
+  getProject,
+  projects,
+  type Project,
+} from "@/lib/projects"
+import { GitHubIcon } from "@/components/icons"
+import { LinkPending } from "@/components/link-pending"
+import { TechBadge } from "@/components/tech-badge"
+import { buttonVariants } from "@/components/ui/button"
+
+// Every project page is built ahead of time.
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }))
+}
+
+const IMAGE_SIZES = "(min-width: 1152px) 1152px, 100vw"
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const project = getProject(slug)
+
+  if (!project) {
+    notFound()
+  }
+
+  const { previous, next } = getAdjacentProjects(slug)
+
+  return (
+    <article className="page-container flex flex-col gap-10 page-padding md:gap-12">
+      <header className="flex flex-col gap-5">
+        <Link
+          href="/projects"
+          className="-ml-1 inline-flex min-h-11 items-center gap-2 self-start rounded-md px-1 text-base text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          All projects
+          <LinkPending />
+        </Link>
+        <h1 className="text-3xl leading-tight font-black tracking-tight md:text-4xl">
+          {project.title}
+        </h1>
+        <p className="max-w-prose text-base leading-relaxed text-muted-foreground md:text-lg">
+          {project.summary}
+        </p>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap gap-3">
+            {project.liveDemo && (
+              <a
+                href={project.liveDemo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ size: "xl" })}
+              >
+                View live demo
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "outline", size: "xl" })}
+            >
+              <GitHubIcon />
+              View on GitHub
+            </a>
+          </div>
+          {project.liveDemo?.note && (
+            <p className="text-sm text-muted-foreground">
+              Live demo: {project.liveDemo.note}
+            </p>
+          )}
+        </div>
+      </header>
+
+      <Image
+        src={project.cover.src}
+        alt={project.cover.alt}
+        placeholder="blur"
+        loading="eager"
+        sizes={IMAGE_SIZES}
+        className="aspect-video w-full rounded-xl border border-border object-cover"
+      />
+
+      {/* From 1024 px the tech list is beside the text. */}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,65ch)_minmax(0,1fr)] lg:gap-16">
+        <div className="flex flex-col gap-10">
+          <div className="flex max-w-prose flex-col gap-5 text-base leading-relaxed md:text-lg">
+            {project.description.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {project.highlights && (
+            <section
+              aria-labelledby="what-i-built"
+              className="flex flex-col gap-4"
+            >
+              <h2 id="what-i-built" className="text-2xl font-bold">
+                What I built
+              </h2>
+              <ul className="flex max-w-prose list-disc flex-col gap-3 pl-5 text-base leading-relaxed marker:text-brand md:text-lg">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+        <section aria-labelledby="tech" className="flex flex-col gap-4">
+          <h2 id="tech" className="text-2xl font-bold">
+            Tech
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {project.tech.map((tech) => (
+              <li key={tech}>
+                <TechBadge>{tech}</TechBadge>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {project.gallery && (
+        <section aria-labelledby="screenshots" className="flex flex-col gap-6">
+          <h2 id="screenshots" className="text-2xl font-bold">
+            Screenshots
+          </h2>
+          {project.gallery.map((image) => (
+            <Image
+              key={image.src.src}
+              src={image.src}
+              alt={image.alt}
+              placeholder="blur"
+              sizes={IMAGE_SIZES}
+              className="w-full rounded-xl border border-border"
+            />
+          ))}
+        </section>
+      )}
+
+      {project.links && (
+        <section aria-labelledby="links" className="flex flex-col gap-2">
+          <h2 id="links" className="text-2xl font-bold">
+            Links
+          </h2>
+          <ul className="flex flex-col">
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-primary underline underline-offset-4 md:text-lg"
+                >
+                  {link.label}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <nav
+        aria-label="More projects"
+        className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+      >
+        {previous && <AdjacentLink project={previous} direction="previous" />}
+        {next && <AdjacentLink project={next} direction="next" />}
+      </nav>
+    </article>
+  )
+}
+
+function AdjacentLink({
+  project,
+  direction,
+}: {
+  project: Project
+  direction: "previous" | "next"
+}) {
+  const isNext = direction === "next"
+
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className={`group flex min-h-11 flex-col gap-1 rounded-md ${
+        isNext ? "sm:col-start-2 sm:items-end sm:text-right" : "sm:col-start-1"
+      }`}
+    >
+      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+        {!isNext && <ArrowLeft className="size-4" aria-hidden="true" />}
+        {isNext ? "Next project" : "Previous project"}
+        {isNext && <ArrowRight className="size-4" aria-hidden="true" />}
+      </span>
+      <span className="text-base font-bold transition-colors group-hover:text-brand md:text-lg">
+        {project.title}
+      </span>
+      <LinkPending />
+    </Link>
+  )
+}

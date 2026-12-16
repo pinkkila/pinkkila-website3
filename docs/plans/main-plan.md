@@ -36,7 +36,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 | 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | Done |
 | 3 | Layout shell: header, mobile menu, footer, skip link, footer year, `lib/navigation.ts` | Header and footer, Cache and loading | Done |
 | 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | Done |
-| 5 | Project card, Projects page, project page, pending pulse | Pages, Cache and loading | |
+| 5 | Project card, tech badge, Projects page, project page, pending pulse | Pages, Cache and loading | Done |
 | 6 | Home | Pages | |
 | 7 | About | Pages | |
 | 8 | Not-found page, page metadata, link preview image | Pages, Logo | |
@@ -48,7 +48,7 @@ The site is built in nine phases, in this order. There is no separate implementa
 - Each phase is one commit.
 - A decision made during a phase (for example spacing or the look of a badge) is written back to the section it belongs to.
 
-**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors, the fonts and a grid of the ten projects from `lib/projects.ts`. Phase 6 replaces it with Home.
+**Temporary:** until phase 6, `app/page.tsx` is a test page that shows the colors and the fonts. Phase 6 replaces it with Home.
 
 ## Colors
 
@@ -438,6 +438,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 
 **Decisions:**
 - The Projects page has two groups, each a grid of project cards: "Projects" first, then "Coursework".
+- The heading of the first group is only for screen readers, because it would repeat the page title "Projects" right below it. "Coursework" is a visible heading.
 - Every project has its own page at `/projects/[slug]`. There is no dialog. A page has a URL that can be shared and put in the CV, the back button works, and long text, images and video have room.
 - Every project page uses the same template.
 
@@ -455,22 +456,24 @@ A short page, not a long scroller. It has three parts and nothing else.
 3. One-line summary, at most 120 characters.
 4. The first four tech badges, and "+N" if the project has more.
 
-- The whole card is one link to the project page.
+- The whole card is one link to the project page. The link is on the title and is stretched over the card, so a screen reader reads only the title as the link text.
+- A tech badge is 28 px tall, `bg-secondary` with `text-sm` text and fully rounded.
 - The card uses `bg-card` and `border-border`. On hover the border gets lighter. Keyboard focus shows the pink ring.
 
 **Project page, from top to bottom:**
 1. A link "All projects" back to `/projects`.
 2. Title (`h1`) and the one-line summary.
-3. Buttons: "View live demo" (pink, only if the project has one) and "View on GitHub" (outline). A note such as "desktop only" or "in Finnish" can follow the live demo button.
+3. Buttons: "View live demo" (pink, only if the project has one) and "View on GitHub" (outline). Both are 44 px tall. A note is shown as a line below the buttons: "Live demo: in Finnish" or "Live demo: desktop only".
 4. Cover image, or a video.
 5. Description: one to three paragraphs.
 6. "What I built": a bullet list. Optional.
-7. Tech: all tech badges of the project.
-8. More screenshots. Optional.
-9. Extra links, such as the thesis. Optional.
+7. Tech: all tech badges of the project. From 1024 px the tech list is beside the description and "What I built", in a second column. Below that it follows them.
+8. More screenshots, under the heading "Screenshots". Optional.
+9. Extra links, such as the thesis, under the heading "Links". Optional.
 10. Links to the previous and the next project, in the order of "Project list" across both groups.
 
-- A link to a project that does not exist shows the not-found page.
+- The first project has no "previous" link and the last one has no "next" link.
+- A link to a project that does not exist shows the not-found page. The first request for such an address answers with status 200 and a `noindex` tag, later requests with 404. This is how Next.js works when Cache Components is on.
 
 **Project data:**
 - All projects are typed data in one file, `lib/projects.ts`. There is no MDX.
@@ -533,7 +536,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 
 **Video:**
 - A project page can have a video. It is 16:9, uses the cover image as its poster, has visible controls and is not downloaded before the visitor presses play.
-- No project has a video yet.
+- No project has a video yet, so the video is not built. It is added when the first project needs it.
 
 ### Project list
 
@@ -631,6 +634,8 @@ From top to bottom:
 - **Routes:** `app/page.tsx`, `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx`.
 - **Project pages are static.** `generateStaticParams` returns every slug from `lib/projects.ts`, so all project pages are built ahead of time. This also means the header's `usePathname` needs no `Suspense` boundary.
 - **Shared components:** `components/project-card.tsx` is used on Home and on the Projects page. `components/tech-badge.tsx` is used on Home, cards, project pages and About.
+- **Page spacing:** every page uses the utility class `page-padding` from `app/globals.css`: 40 px above and 80 px below the content on mobile, 64 px and 112 px from 768 px.
+- **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` with the classes from `buttonVariants`.
 - **Images:** files are in `assets/projects/<slug>/` and are imported in `lib/projects.ts`. An imported image gives `next/image` its width, height and blur placeholder automatically.
 - **Image loading:** the cover on a project page and the first row of cards load eagerly (`loading="eager"`). Everything else is lazy. `priority` is deprecated in this Next.js version and is not used.
 - **Page titles:** the root layout sets the title template `%s | pinkkila`. Home sets its full title itself.
@@ -756,7 +761,8 @@ export default nextConfig
 ```
 
 - `cacheComponents` and `partialPrefetching` are the recommended defaults for new Next.js apps and are set together. With partial prefetching a link prefetches the static part of its page, which on this site is the whole page.
-- **Pending pulse:** `components/link-pending.tsx`, used inside the navigation links and the project card.
+- **Pending pulse:** `components/link-pending.tsx`, used inside the navigation links, the project card, the "All projects" link and the previous and next links. It only sets `data-link-pending` while the navigation is pending. The pulse itself is a rule in `app/globals.css`. A project card pulses as a whole.
+- **Build output of the project pages:** all ten are listed as static. The extra line `/projects/[slug]` with the mark "Partial Prerender" is the route for addresses that are not a project, which answer with the not-found page.
 - **Footer year:** the cached function is in `components/site-footer.tsx`, the client component is `components/footer-year.tsx`.
 
 **Check after the first deploy:**
