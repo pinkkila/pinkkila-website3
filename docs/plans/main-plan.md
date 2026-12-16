@@ -34,8 +34,8 @@ The site is built in nine phases, in this order. There is no separate implementa
 | --- | --- | --- | --- |
 | 1 | Foundation: colors, fonts, `next.config.ts`, theming removed | Colors, Fonts, Cache and loading | Done |
 | 2 | Logo, favicon, apple icon, GitHub and LinkedIn icons | Logo, Header and footer | Done |
-| 3 | Layout shell: header, mobile menu, footer, skip link, footer year | Header and footer, Cache and loading | |
-| 4 | Data: `lib/navigation.ts`, `lib/projects.ts`, `lib/about.ts` | Pages | |
+| 3 | Layout shell: header, mobile menu, footer, skip link, footer year, `lib/navigation.ts` | Header and footer, Cache and loading | Done |
+| 4 | Data: `lib/projects.ts`, `lib/about.ts` | Pages | |
 | 5 | Project card, Projects page, project page, pending pulse | Pages, Cache and loading | |
 | 6 | Home | Pages | |
 | 7 | About | Pages | |
@@ -325,8 +325,9 @@ The same items are used in the header, the mobile menu and the footer.
 ### Mobile menu
 
 **Decisions:**
-- The menu covers the whole screen below the header, with the page background color.
-- From top to bottom: Home, Projects, About, then a gap, then GitHub and LinkedIn.
+- The menu covers the whole screen, with the page background color. Its top row has the logo and the X button and lies exactly over the header, so the header looks unchanged except that the hamburger becomes an X.
+- From top to bottom: Home, Projects, About, then a gap with a 1 px `border-border` line, then GitHub and LinkedIn.
+- Links are `text-muted-foreground` (zinc-400). The current page is `text-foreground`.
 - Home, Projects and About are large text links: 22 px bold, each row at least 60 px tall and full width.
 - GitHub and LinkedIn are rows with icon and text, 18 px, at least 56 px tall, with a "↗" at the right edge to show that they leave the site.
 - The current page is marked with a 3 px pink bar on the left edge of its row.
@@ -336,8 +337,8 @@ The same items are used in the header, the mobile menu and the footer.
 - It closes when a link is tapped, when the X is tapped, and on Escape.
 - It closes if the window becomes 768 px or wider.
 - The page behind does not scroll while it is open.
-- Keyboard focus stays inside the menu while it is open and returns to the hamburger button when it closes.
-- While the menu is open the header has a solid background and its bottom border, also at the top of the page.
+- When it opens, keyboard focus moves to the X button. Focus stays inside the menu while it is open and returns to the hamburger button when it closes.
+- While the menu is open its top row has a solid background and a bottom border, also at the top of the page.
 
 ### Footer
 
@@ -348,7 +349,7 @@ The same items are used in the header, the mobile menu and the footer.
 **From top to bottom:**
 1. Logo.
 2. Home, Projects, About in a row. Same link states as the header, but without the current-page underline.
-3. GitHub and LinkedIn in a row, each as icon plus text, on both mobile and desktop. Each link is at least 44 px tall.
+3. GitHub and LinkedIn in a row, each as an 18 px icon plus text, on both mobile and desktop. Each link is at least 44 px tall.
 4. `© 2026 pinkkila. All rights reserved.` in `text-sm text-muted-foreground`.
 
 - The year in the copyright line is not hard-coded. It is always the current year.
@@ -357,20 +358,23 @@ The same items are used in the header, the mobile menu and the footer.
 
 - The header is a `<header>` with `<nav aria-label="Main">`. The footer is a `<footer>` with `<nav aria-label="Footer">`.
 - The logo link has the accessible name "pinkkila, home".
-- The first focusable element on every page is a "Skip to content" link. It is visible only when focused and jumps to `<main>`.
+- The first focusable element on every page is a "Skip to content" link. It is visible only when focused and jumps to `<main>`. When visible it is a pink button in the top left corner.
+- Every link and button shows a 2 px pink outline with a 2 px gap when it has keyboard focus. This is one rule in `app/globals.css`.
 - External links have `target="_blank"` and `rel="noopener noreferrer"`.
 - Every link and button has a hit area of at least 44 × 44 px.
 
 ### Implementation
 
-- **Components:** `components/site-header.tsx`, `components/mobile-menu.tsx`, `components/site-footer.tsx`, rendered in `app/layout.tsx` around `<main>`.
-- **Navigation data:** one shared list of the navigation items and one of the social links, in `lib/navigation.ts`. Header, mobile menu and footer all read from it.
-- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx` (`GitHubIcon`, `LinkedInIcon`), with shapes from Simple Icons (CC0). They are hidden from screen readers, so each link needs text or an `aria-label`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `Menu` and `X`, or the animated three-line button.
+- **Components:** `components/site-header.tsx`, `components/mobile-menu.tsx`, `components/site-footer.tsx`, rendered in `app/layout.tsx` around `<main id="content">`.
+- **Navigation data:** one shared list of the navigation items and one of the social links, in `lib/navigation.ts`. Header, mobile menu and footer all read from it. The same file has `isCurrentPage`, which decides the current page.
+- **Shared sizes:** the header height is the CSS variable `--header-height` (72 px). The width and side padding of page content, header and footer is the utility class `page-container`. Both are in `app/globals.css`.
+- **Anchor links:** `<html>` has `scroll-padding-top` of the header height, so a target is not hidden behind the sticky header.
+- **Icons:** GitHub and LinkedIn are inline SVG components in `components/icons.tsx` (`GitHubIcon`, `LinkedInIcon`), with shapes from Simple Icons (CC0). They are hidden from screen readers, so each link needs text or an `aria-label`. The installed `lucide-react` has no brand icons. The hamburger and X use lucide's `Menu` and `X`.
 - **Internal links:** `next/link`.
-- **Current page:** a small client component reads the path with `usePathname`. If a route has dynamic params that are not listed in `generateStaticParams` and `cacheComponents` is on, that component needs a `Suspense` boundary. This is checked when the project pages are planned.
-- **Scrolled state:** a small client component sets `data-scrolled` on the header when the page is scrolled more than 8 px. All styling is CSS on that attribute.
-- **Mobile menu:** built on the Base UI dialog that shadcn uses, because it handles focus, Escape and scroll lock.
-- **Server and client:** the header and footer are server components. Only the current-page marking, the scrolled state and the mobile menu are client components.
+- **Current page:** `components/header-nav.tsx`, a small client component, reads the path with `usePathname`. The mobile menu does the same. If a route has dynamic params that are not listed in `generateStaticParams` and `cacheComponents` is on, that component needs a `Suspense` boundary. This is checked when the project pages are planned.
+- **Scrolled state:** `components/header-frame.tsx`, a small client component, renders the `<header>` element and sets `data-scrolled` on it when the page is scrolled more than 8 px. All styling is CSS on that attribute.
+- **Mobile menu:** built on the Base UI dialog that shadcn uses, as a modal dialog, because it handles focus, Escape and scroll lock. A modal dialog keeps focus inside itself, so the X button must be inside the dialog. That is why the menu has its own top row over the header.
+- **Server and client:** the header and footer are server components. Only the current-page marking, the scrolled state, the mobile menu and the footer year are client components.
 
 ## Pages
 
@@ -723,7 +727,8 @@ Vercel sets these without configuration. They are checked once after the first d
 ### Footer year
 
 - The year in the copyright line is produced by a small cached function on the server (`"use cache"`), so it is written when the site is built.
-- A small client component corrects it in the browser after load, if the year has changed since the last deploy.
+- The cached function uses the cache lifetime `max`. Because of it the build output shows "Revalidate 30d" and "Expire 1y" for every page. The pages are still static: Vercel rebuilds a page in the background at most once in 30 days, which also updates the year.
+- A small client component corrects it in the browser after load, if the year has changed since the page was built.
 
 ### Performance target
 
@@ -750,7 +755,7 @@ export default nextConfig
 
 - `cacheComponents` and `partialPrefetching` are the recommended defaults for new Next.js apps and are set together. With partial prefetching a link prefetches the static part of its page, which on this site is the whole page.
 - **Pending pulse:** `components/link-pending.tsx`, used inside the navigation links and the project card.
-- **Footer year:** `components/footer-year.tsx`.
+- **Footer year:** the cached function is in `components/site-footer.tsx`, the client component is `components/footer-year.tsx`.
 
 **Check after the first deploy:**
 1. The build output lists every route as static.
