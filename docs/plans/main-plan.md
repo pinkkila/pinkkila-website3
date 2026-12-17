@@ -537,6 +537,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 - The same file is used on the card and at the top of the project page.
 - Covers have rounded corners and a 1 px `border-border` border.
 - If an app has a dark theme, the cover is taken in the dark theme.
+- Two covers are light: `substitute-scheduling` and `ci-cd-pipeline-aws`. A light cover is used only when the dark version would be wrong or harder to read.
 
 **How each kind of cover is made:**
 
@@ -544,7 +545,7 @@ A short page, not a long scroller. It has three parts and nothing else.
 | --- | --- |
 | Web app screenshot | Browser viewport 1280 × 720 at 2× pixel density. In Chrome DevTools: device toolbar, "Responsive", 1280 × 720, DPR 2, "Capture screenshot". |
 | Web app that does not fit 1280 × 720 | "Capture full size screenshot" of the whole page. The picture is scaled down to 1440 px high and centered on a 2560 × 1440 canvas in the app's background color. |
-| Diagram | Drawn or converted to a dark version, on a 16:9 canvas in the site's background color. |
+| Diagram | A diagram that is drawn for the site is dark, on a 16:9 canvas in the site's background color. A diagram that already exists and uses the colors of its icon set, such as an AWS architecture diagram, keeps its own colors and its white background. It is placed on a white 16:9 canvas without scaling. |
 | Code, terminal or JSON output | The real text, set in Geist Mono on a dark panel with a large font and few lines. A helper page draws it, and the page is captured like a web app screenshot. If lines are left out, the picture says "excerpt". |
 | Phone app | Two or three full phone screens side by side on a 16:9 dark canvas. |
 
@@ -621,7 +622,7 @@ All ten covers are made. Each one is `assets/projects/<slug>/cover.png`, and the
 | 3 | Substitute Scheduling | The day view with an absence and two open visits. The app has no dark theme, so this cover is light. | Web app screenshot | `select-substitute.png`, `log.png` |
 | 4 | Electricity Data Dashboard | The whole daily statistics page: filters, table and paging | Web app that does not fit 1280 × 720 | `chart.png` |
 | 5 | Room Reservation API | A `POST` request and its `409 Conflict` response | Code, terminal or JSON output | |
-| 6 | CI/CD Pipeline | The AWS architecture diagram | Diagram | |
+| 6 | CI/CD Pipeline | The AWS architecture diagram in its original colors on white. A dark version was tried first, but it changed the inside of the AWS icons and was harder to read. | Diagram | |
 | 7 | Vocabulary Practice App | Two phone screens: the normal game and the ChatGPT game | Phone app | |
 | 8 | Palvelinten Hallinta | An excerpt of a Salt state file | Code, terminal or JSON output | |
 | 9 | Tunkeutumistestaus | An excerpt of an `ffuf` terminal session against a practice target | Code, terminal or JSON output | |
