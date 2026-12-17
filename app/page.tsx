@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   title: HOME_TITLE,
   fullTitle: HOME_TITLE,
   description:
-    "Portfolio of Petteri Pinkkilä, a full-stack web developer who builds reliable, secure and well-tested web applications with Java, Spring Boot and React.",
+    "Portfolio of Petteri Pinkkilä, a full-stack web developer who builds reliable, secure and well-tested web applications.",
   path: "/",
 })
 
@@ -29,8 +29,8 @@ export default function HomePage() {
           </p>
         </div>
         <p className="max-w-prose text-base leading-relaxed text-balance md:text-lg">
-          I build reliable, secure and well-tested web applications with Java,
-          Spring Boot and React.
+          I focus on understanding what&apos;s actually needed and making sure I
+          deliver it as reliable, secure and well-tested software.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/projects" className={buttonVariants({ size: "xl" })}>

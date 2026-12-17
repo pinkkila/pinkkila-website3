@@ -1,7 +1,9 @@
 // The content of the About page: intro, "My path", skills and education.
 // The texts are copied from the bio and CV documents. The "My path" stories
-// are used exactly as written there. The details of the newest education
-// entry are written for the site and are shorter than in the CV.
+// are used exactly as written there. The intro is the CV profile without its
+// last sentence, because that sentence is the hero text on Home. The details
+// of the newest education entry are written for the site and are shorter than
+// in the CV.
 
 type TimelineEntry = {
   years: string
@@ -27,7 +29,7 @@ type EducationEntry = {
 }
 
 const intro =
-  "I'm a full-stack web developer with a strong mix of technical and people skills. With bachelor's degrees in both software development and sales and marketing, plus work experience in sales, I understand business needs as well as technical ones. I focus on understanding what's actually needed and making sure I deliver it as reliable, secure and well-tested software."
+  "I'm a full-stack web developer with a strong mix of technical and people skills. With bachelor's degrees in both software development and sales and marketing, plus work experience in sales, I understand business needs as well as technical ones."
 
 // In chronological order, oldest first.
 const timeline: TimelineEntry[] = [
