@@ -103,9 +103,7 @@ The pink is very saturated, so it is an accent and never a surface.
 
 ### Home
 
-- A short page, not a long scroller: the hero and three selected projects.
-- The hero has one concrete sentence instead of a motto.
-- There is no row of tech badges. The hero sentence names the main stack, the cards show their tech and the full list is on About.
+- A short page, not a long scroller: the hero and three selected projects (selected three project section might change or removed).
 
 ### Projects
 
