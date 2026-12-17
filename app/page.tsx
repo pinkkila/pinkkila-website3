@@ -21,10 +21,10 @@ export default function HomePage() {
     <div className="page-container flex flex-col gap-16 page-padding md:gap-24">
       <section className="flex flex-col gap-6 md:pt-8">
         <div className="flex flex-col gap-3">
-          <h1 className="text-4xl leading-tight font-black tracking-tight md:text-6xl">
+          <h1 className="text-4xl leading-tight font-black tracking-tight text-white text-shadow-glow md:text-6xl">
             Petteri Pinkkilä
           </h1>
-          <p className="text-xl font-bold text-brand md:text-2xl">
+          <p className="text-xl font-bold text-muted-foreground md:text-2xl">
             Full-stack Web Developer
           </p>
         </div>

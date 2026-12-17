@@ -194,7 +194,7 @@ export default async function ProjectPage({
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-primary underline underline-offset-4 md:text-lg"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-link underline decoration-brand/70 underline-offset-4 md:text-lg"
                 >
                   {link.label}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -238,7 +238,7 @@ function AdjacentLink({
         {isNext ? "Next project" : "Previous project"}
         {isNext && <ArrowRight className="size-4" aria-hidden="true" />}
       </span>
-      <span className="text-base font-bold transition-colors group-hover:text-brand md:text-lg">
+      <span className="text-base font-bold transition-colors group-hover:text-link md:text-lg">
         {project.title}
       </span>
       <LinkPending />

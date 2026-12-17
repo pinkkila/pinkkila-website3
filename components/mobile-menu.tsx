@@ -79,7 +79,7 @@ function MobileMenu() {
                 isCurrentPage(pathname, item.href) ? "page" : undefined
               }
               onClick={close}
-              className="relative flex min-h-15 items-center px-4 text-[22px] font-bold text-muted-foreground -outline-offset-2 aria-[current=page]:text-foreground aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-3 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:bg-brand"
+              className="relative flex min-h-15 items-center px-4 text-[22px] font-bold text-muted-foreground -outline-offset-2 aria-[current=page]:text-foreground aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-3 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-ring aria-[current=page]:before:shadow-glow"
             >
               {item.label}
               <LinkPending />

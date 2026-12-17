@@ -30,7 +30,7 @@ function ProjectCard({
   return (
     <Card
       data-pending-scope
-      className="relative h-full transition-shadow hover:ring-foreground/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
+      className="relative h-full transition-shadow hover:ring-brand/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
     >
       {/* The cover is inside the padding of the card, so every card has the
           same frame around its picture. */}
@@ -52,7 +52,7 @@ function ProjectCard({
             <Link
               href={`/projects/${project.slug}`}
               prefetch={true}
-              className="outline-none after:absolute after:inset-0"
+              className="outline-none after:absolute after:inset-0 focus-visible:shadow-none"
             >
               {project.title}
               <LinkPending />

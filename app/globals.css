@@ -8,7 +8,9 @@
   --font-sans: var(--font-lato), system-ui, sans-serif;
   --font-heading: var(--font-lato), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-logo: var(--font-tilt-neon), var(--font-lato), system-ui, sans-serif;
   --color-brand: var(--brand);
+  --color-link: var(--link);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -34,31 +36,70 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* The neon glow. `shadow-glow` and `inset-shadow-glow` light a shape,
+     `text-shadow-glow` lights text. */
+  --shadow-glow:
+    0 0 3px color-mix(in srgb, var(--brand) 90%, transparent),
+    0 0 12px color-mix(in srgb, var(--brand) 60%, transparent),
+    0 0 26px color-mix(in srgb, var(--brand) 24%, transparent);
+  --inset-shadow-glow: inset 0 0 8px
+    color-mix(in srgb, var(--brand) 40%, transparent);
+  --text-shadow-glow:
+    0 0 6px color-mix(in srgb, var(--brand) 60%, transparent),
+    0 0 16px color-mix(in srgb, var(--brand) 24%, transparent);
+  --text-shadow-glow-sm: 0 0 8px
+    color-mix(in srgb, var(--brand) 60%, transparent);
+
+  /* The logo is lit in two layers, see components/logo.tsx. The sizes are in
+     em, so the glow grows with the logo. */
+  --text-shadow-logo-core:
+    0 0 0.06em #fff, 0 0 0.25em var(--brand), 0 0 0.6em var(--brand);
+  --text-shadow-logo-bloom:
+    0 0 1.3em color-mix(in srgb, var(--brand) 80%, transparent),
+    0 0 2.6em color-mix(in srgb, var(--brand) 60%, transparent),
+    0 0 4.4em color-mix(in srgb, var(--brand) 40%, transparent);
+
+  /* The slow pulse of the logo: its outer bloom dims and comes back. */
+  --animate-bloom: bloom 6s ease-in-out infinite;
+  @keyframes bloom {
+    50% {
+      opacity: 0.5;
+    }
+  }
 }
 
 :root {
   color-scheme: dark;
 
-  --brand: oklch(0.6664 0.2815 343.01); /* #fc0fc0, Shocking pink */
+  --brand: #c58bff; /* Violet, the color of the neon glow */
 
-  --background: oklch(0.141 0.005 285.823);
+  --background: #080819; /* Midnight violet */
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
+  /* Surfaces are the background with a little of the glow color in it. */
+  --card: color-mix(in srgb, var(--brand) 8%, var(--background));
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
+  --popover: color-mix(in srgb, var(--brand) 8%, var(--background));
   --popover-foreground: oklch(0.985 0 0);
   --primary: var(--brand);
-  --primary-foreground: oklch(0.141 0.005 285.823);
-  --secondary: oklch(0.274 0.006 286.033);
+  --primary-foreground: var(--background);
+  --secondary: color-mix(
+    in srgb,
+    var(--brand) 15%,
+    color-mix(in srgb, white 6%, var(--background))
+  );
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
+  --muted: var(--secondary);
   --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
+  --accent: var(--secondary);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: var(--brand);
+  /* Links are a pale tint of the glow color. */
+  --link: color-mix(in srgb, var(--brand) 38%, white);
+  /* The focus ring and other lit lines are almost white. */
+  --ring: color-mix(in srgb, white 80%, var(--brand));
   --radius: 0.625rem;
 
   --header-height: 72px;
@@ -120,9 +161,10 @@ a:has([data-link-pending]):not([data-pending-scope] a),
     /* Anchor targets are not hidden behind the sticky header. */
     scroll-padding-top: var(--header-height);
   }
-  /* The pink keyboard focus ring of links and buttons. */
+  /* The lit keyboard focus ring of links and buttons. */
   :where(a, button):focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+    box-shadow: var(--shadow-glow);
   }
 }

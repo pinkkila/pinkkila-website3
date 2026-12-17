@@ -18,31 +18,42 @@ It does not describe how a page looks. Layout, spacing, sizes, class names and t
 
 ## Colors
 
-- **One mode, and it is dark.** There is no light mode and no theme switch. The brand pink only works as text on a dark background: its contrast is 5.65 on the background and 3.52 on white, and WCAG needs 4.5.
+The look is a violet neon sign in a dark room. It replaced a flat shocking pink, which was too loud as a fill color.
+
+- **One mode, and it is dark.** There is no light mode and no theme switch. A glow needs a dark surface behind it.
 - The class `dark` stays on `<html>`, because shadcn components use `dark:` utilities.
 - The colors are tokens in `app/globals.css` with shadcn's names. Components use only the tokens, never raw color values.
-- The brand color is Shocking pink `#fc0fc0`, the token `--brand`. Neutrals are Tailwind zinc.
+- The background is midnight violet `#080819`. The glow color is violet `#c58bff`, the token `--brand`.
+- There is no pink, although the name suggests it. Pink was tried as the glow color and in the logo, and the violet was chosen because it is calmer and gives the page more depth.
 
-The pink is very saturated, so it is an accent and never a surface.
+**The glow color is light, not paint.** It is never a flat fill.
 
-**Pink is used for:**
-- The logo.
-- The main call-to-action button, at most one per view.
-- Links, and the current page in the navigation.
-- The keyboard focus ring.
+**The glow is used for:**
+- The logo, at full strength. It is the brightest thing on every page.
+- The name on Home, subtly.
+- The main button, which is a lit outline and not a filled shape. At most one per view.
+- Small lit details: the current page in the navigation, the dots of the timeline, the keyboard focus ring.
 
-**Pink is not used for:**
-- Body text or headings.
-- Large backgrounds, sections or cards.
+**The glow is not used for:**
+- Body text, headings other than the name on Home, or links.
+- Cards. A card has a faint tint of the glow color, but it does not glow.
 - More than one button in the same view. Other buttons are `outline`, `secondary` or `ghost`.
 
 **Text rules:**
-- Text on a pink background is always zinc-950, never white. White on pink fails contrast.
-- Secondary text is `text-muted-foreground` (zinc-400) and never darker. Zinc-500 fails contrast on the background.
+- Text that glows is white. The color is only in the glow around it.
+- Links are a pale tint of the glow color (`text-link`) with a colored underline. A link is never the full glow color.
+- Secondary text is `text-muted-foreground` (zinc-400) and never darker.
+- The role line on Home is grey, so the name above it leads.
+
+**Motion:**
+- The only thing that moves is the outer bloom of the logo, which dims and comes back in six seconds. There is no flicker.
+- With `prefers-reduced-motion` the logo is still.
+
+**The drafts** that led to this look are `neon-brand-drafts.html`, `neon-brand-drafts-2.html` and `neon-brand-drafts-3.html` in `docs/drafts/`, which is not in git. They are kept.
 
 ## Fonts
 
-- **Lato is the only typeface.** Three weights are loaded: 400, 700 and 900. No italics.
+- **Lato is the only typeface for text.** Three weights are loaded: 400, 700 and 900. No italics. The logo has its own font, see "Logo".
 - Only `font-normal`, `font-bold` and `font-black` are used. Lato has no 500 or 600, so `font-medium` and `font-semibold` are never used.
 - Emphasis inside text is bold, not italic.
 - Geist Mono is for code only and is not preloaded.
@@ -76,7 +87,7 @@ The pink is very saturated, so it is an accent and never a surface.
 
 **Accessibility rules for the whole site:**
 - The first focusable element on every page is the "Skip to content" link.
-- Every link and button shows the pink focus outline. It is one rule in `app/globals.css`.
+- Every link and button shows the lit focus outline. It is one rule in `app/globals.css`.
 - Every link and button has a hit area of at least 44 × 44 px.
 - External links have `target="_blank"` and `rel="noopener noreferrer"`.
 - An icon without text needs an `aria-label` on its link.
@@ -218,12 +229,15 @@ The pink is very saturated, so it is an accent and never a surface.
 
 ## Logo
 
-- The logo is the word "pinkkila" in Oxanium Semibold, lowercase, with a letter spacing of 0.06em, in the brand pink. It is flat: no glow, no frame and no hover effect.
-- Oxanium is used only for the logo and the favicon. It is not loaded as a font: the letters are SVG paths in `components/logo.tsx`, so the logo cannot flash in a fallback font.
-- The favicon is a pink rounded square with a dark "p" in Oxanium Bold, also drawn as a path.
-- The Apple icon is a full pink square without rounded corners and without transparency. iOS rounds the corners itself and shows transparent areas as black.
+- The logo is the word "pinkkila" in Tilt Neon, lowercase, with a letter spacing of 0.05em: white letters with the violet glow at full strength.
+- The logo is real text in `components/logo.tsx`, not an image, because the glow is a text shadow.
+- The font file `assets/fonts/tilt-neon-logo.woff2` has only the six letters of the word and is about 1 kB. It is loaded in the root layout, so it is preloaded on every page, with `display: "block"`, so the logo never shows in another font first.
+- Tilt Neon is used only for the logo and the favicon. All other text is Lato. Its license is next to the font file.
+- The glow is two layers of the same text: the letters with a tight glow, and a wide bloom below them. Only the opacity of the bloom is animated, which the browser does without drawing the glow again.
+- The favicon is a violet rounded square with a dark "p" in Tilt Neon, drawn as a path. The letter is thickened with a stroke, because the tube is too thin for a 16 px icon.
+- The Apple icon is a full violet square without rounded corners and without transparency. iOS rounds the corners itself and shows transparent areas as black.
 
 **Link preview image:**
-- One image is used for every page: the logo, the name and the role on the site's background color, 1200 × 630 px.
+- One image is used for every page: the lit logo, the name and the role on the background color, 1200 × 630 px.
 - It is `public/opengraph-image.png`, and `lib/metadata.ts` names it for every page. It is not in `app/` as `opengraph-image.png`: Next.js adds an image from there only to the pages of the same folder level, and a page that sets its own link preview texts loses it.
-- The logo paths, the favicon and the link preview image were made with one-off scripts that are not kept.
+- The font file, the favicon and the link preview image were made with one-off scripts that are not kept. The font file was cut from the Tilt Neon variable font in the Google Fonts repository with fonttools.

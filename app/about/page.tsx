@@ -32,7 +32,7 @@ export default function AboutPage() {
             <li key={entry.years} className="relative flex flex-col gap-2 pl-7">
               <span
                 aria-hidden="true"
-                className="absolute top-1.5 -left-[5.5px] size-2.5 rounded-full bg-brand"
+                className="absolute top-1.5 -left-[5.5px] size-2.5 rounded-full bg-white shadow-glow"
               />
               <p className="text-sm text-muted-foreground">{entry.years}</p>
               <h3 className="text-xl leading-tight font-bold">{entry.title}</h3>
@@ -92,7 +92,7 @@ export default function AboutPage() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-primary underline underline-offset-4 md:text-base"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-link underline decoration-brand/70 underline-offset-4 md:text-base"
                       >
                         {link.label}
                         <ArrowUpRightIcon

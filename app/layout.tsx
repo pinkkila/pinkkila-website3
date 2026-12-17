@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Geist_Mono, Lato } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
 import {
@@ -24,6 +25,16 @@ const geistMono = Geist_Mono({
   preload: false,
 })
 
+// The font of the logo: Tilt Neon, cut down to the six letters of "pinkkila",
+// so the file is about 1 kB. It is loaded here, in the root layout, so that it
+// is preloaded on every page. `display: "block"` keeps the logo from showing
+// in another font first.
+const tiltNeon = localFont({
+  src: "../assets/fonts/tilt-neon-logo.woff2",
+  variable: "--font-tilt-neon",
+  display: "block",
+})
+
 // Pages set their own title and description with `pageMetadata`. The
 // template is for a page that sets only a title, such as the not-found page.
 export const metadata: Metadata = {
@@ -43,7 +54,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("dark antialiased", lato.variable, geistMono.variable)}
+      className={cn(
+        "dark antialiased",
+        lato.variable,
+        geistMono.variable,
+        tiltNeon.variable
+      )}
     >
       <body className="flex min-h-svh flex-col">
         <a
