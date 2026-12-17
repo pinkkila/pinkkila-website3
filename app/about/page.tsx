@@ -92,7 +92,7 @@ export default function AboutPage() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-link underline decoration-brand/70 underline-offset-4 md:text-base"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-link underline decoration-brand/70 underline-offset-4 transition-colors hover:text-white hover:decoration-brand md:text-base"
                       >
                         {link.label}
                         <ArrowUpRightIcon

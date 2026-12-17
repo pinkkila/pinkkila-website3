@@ -205,7 +205,7 @@ export default async function ProjectPage({
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-link underline decoration-brand/70 underline-offset-4 md:text-lg"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-base text-link underline decoration-brand/70 underline-offset-4 transition-colors hover:text-white hover:decoration-brand md:text-lg"
                 >
                   {link.label}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
