@@ -143,7 +143,7 @@ Spring Boot, React, OAuth 2.0, Java, Spring Security, OpenID Connect, Spring Aut
 
 ### Summary
 
-Scheduling demo that helps a supervisor rearrange the day when an employee is absent, with a Spring Boot REST API and a React frontend.
+Scheduling demo that helps a supervisor rearrange the day when an employee is absent. Spring Boot REST API and React frontend.
 
 ### Description
 
@@ -188,7 +188,7 @@ Java, TypeScript, React, Spring Boot, Claude Code, JetBrains Air, Spring Data JD
 
 ### Summary
 
-REST API and React dashboard for electricity data, with daily statistics computed in a PostgreSQL view.
+Dashboard for exploring electricity production, consumption and prices. A PostgreSQL view computes the daily statistics from hourly data.
 
 ### Description
 
@@ -232,7 +232,7 @@ Java, Spring Boot, PostgreSQL, React, TypeScript, TanStack Query, Tailwind CSS, 
 
 ### Summary
 
-Spring Boot REST API for room reservations that rejects overlapping bookings and returns errors as Problem Details.
+Spring Boot REST API for room reservations that rejects overlapping bookings. Tested in four layers, against a real PostgreSQL database.
 
 ### Description
 
@@ -276,7 +276,7 @@ Java, Spring Boot, Spring Data JDBC, PostgreSQL, JUnit, Mockito, Testcontainers,
 
 ### Summary
 
-Build and deployment pipeline from GitHub Actions to AWS ECS on Fargate, documented as a step-by-step guide.
+GitHub Actions pipeline that tests, builds and deploys a Spring Boot app to AWS ECS on Fargate. Documented as a step-by-step guide.
 
 ### Description
 
@@ -355,7 +355,7 @@ React Native, Expo, TypeScript, SQLite, OpenAI API
 
 ### Summary
 
-Homework reports from a configuration management course about infrastructure as code on Linux servers.
+Homework reports on infrastructure as code for Linux servers. The final project installs the online store's backend services with Salt.
 
 ### Description
 
@@ -371,7 +371,7 @@ None.
 
 ### Tech
 
-Infrastructure as Code, Linux, Salt, Vagrant
+IaC, Linux, Salt, Vagrant
 
 ### Alt texts
 

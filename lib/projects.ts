@@ -177,7 +177,7 @@ const projects: Project[] = [
     slug: "substitute-scheduling",
     title: "Substitute Scheduling Demo",
     summary:
-      "Scheduling demo that helps a supervisor rearrange the day when an employee is absent, with a Spring Boot REST API and a React frontend.",
+      "Scheduling demo that helps a supervisor rearrange the day when an employee is absent. Spring Boot REST API and React frontend.",
     description: [
       "A demo application that helps a cleaning company's supervisor rearrange the day when a cleaner is absent. Reporting an absence opens the cleaner's visits. For each open visit the app lists the possible substitutes in order of suitability with the reasons, and tells why the other cleaners cannot take it. If nobody can, it suggests the next suitable times. After a visit is reassigned, moved or cancelled, the app drafts a message for the customer.",
       "I built the demo with agentic coding, using Claude Code and JetBrains Air. I wrote the plan and the working rules that the agents followed, and reviewed their output in small, focused changes.",
@@ -235,7 +235,7 @@ const projects: Project[] = [
     slug: "electricity-data-dashboard",
     title: "REST API and Dashboard for Electricity Data",
     summary:
-      "REST API and React dashboard for electricity data, with daily statistics computed in a PostgreSQL view.",
+      "Dashboard for exploring electricity production, consumption and prices. A PostgreSQL view computes the daily statistics from hourly data.",
     description: [
       "A full-stack app for exploring electricity production, consumption and price data. The dashboard lists daily statistics with filters, sorting and paging, and a single-day view shows the hourly prices as a chart.",
       "The daily statistics are computed in the database. A PostgreSQL view aggregates the hourly data into daily values and finds the longest run of consecutive negative-price hours of each day.",
@@ -281,7 +281,7 @@ const projects: Project[] = [
     slug: "room-reservation-api",
     title: "Room Reservation API",
     summary:
-      "Spring Boot REST API for room reservations that rejects overlapping bookings and returns errors as Problem Details.",
+      "Spring Boot REST API for room reservations that rejects overlapping bookings. Tested in four layers, against a real PostgreSQL database.",
     description: [
       "A Spring Boot REST API for managing room reservations, built with Spring Data JDBC and PostgreSQL. It creates, lists and deletes reservations, with filtering by room, pagination and sorting. It rejects reservations in the past, reservations that end before they start and overlapping reservations for the same room.",
       "The API is tested in four layers, from unit tests to full integration tests that run through HTTP against a real PostgreSQL database.",
@@ -316,7 +316,7 @@ const projects: Project[] = [
     slug: "ci-cd-pipeline-aws",
     title: "CI/CD Pipeline to AWS",
     summary:
-      "Build and deployment pipeline from GitHub Actions to AWS ECS on Fargate, documented as a step-by-step guide.",
+      "GitHub Actions pipeline that tests, builds and deploys a Spring Boot app to AWS ECS on Fargate. Documented as a step-by-step guide.",
     description: [
       "The purpose of the project was to build a CI/CD pipeline and to document the process. The documentation is a step-by-step guide to building the pipeline for a containerized Spring Boot application with GitHub Actions and deploying the application to Amazon ECS on Fargate.",
       "The guide also covers the infrastructure around the application: the database in Amazon RDS, the database credentials in AWS Secrets Manager with automatic rotation, and authentication between GitHub Actions and AWS with OpenID Connect.",
@@ -368,13 +368,13 @@ const projects: Project[] = [
     slug: "configuration-management",
     title: "Palvelinten Hallinta - Homework Reports",
     summary:
-      "Homework reports from a configuration management course about infrastructure as code on Linux servers.",
+      "Homework reports on infrastructure as code for Linux servers. The final project installs the online store's backend services with Salt.",
     description: [
       "Homework reports for the course Palvelinten hallinta (Configuration Management Systems), taught by Tero Karvinen. The reports are written in Finnish.",
       "The course was about infrastructure as code and automation in Linux system administration. In the reports I configure Linux servers and services with Salt and build reproducible environments with Vagrant. The final mini project installs the backend services of my online store on virtual machines with Salt.",
       "The work follows the main ideas of configuration management: idempotency and a single source of truth.",
     ],
-    tech: ["Infrastructure as Code", "Linux", "Salt", "Vagrant"],
+    tech: ["IaC", "Linux", "Salt", "Vagrant"],
     cover: {
       src: configurationManagementCover,
       alt: "An excerpt of a Salt state file that copies a JAR file to a server and keeps its systemd service running.",
