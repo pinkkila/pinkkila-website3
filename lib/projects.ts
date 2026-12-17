@@ -36,7 +36,7 @@ type Project = {
   // The last part of the URL: /projects/<slug>
   slug: string
   title: string
-  // One line, at most 120 characters. Also the page description.
+  // One sentence, at most 140 characters. Also the page description.
   summary: string
   // One to three paragraphs.
   description: string[]
@@ -125,7 +125,7 @@ const projects: Project[] = [
     slug: "bff-pattern",
     title: "Backend for Frontend (BFF)",
     summary:
-      "An implementation of the IETF's best practice for OAuth 2.0 in browser apps, with React and three Spring Boot services.",
+      "A full-stack implementation of the BFF pattern, built to RFC 10017, the IETF's Best Current Practice for OAuth 2.0 in browser-based apps.",
     description: [
       "A full-stack implementation of the Backend for Frontend (BFF) pattern, built to the requirements of RFC 10017, the IETF's Best Current Practice for OAuth 2.0 in browser-based apps. A React single-page app signs users in with OAuth 2.0 and OpenID Connect, but the access and refresh tokens stay on a Spring Boot BFF. The browser authenticates with an HttpOnly session cookie.",
       "The project covers the whole OAuth setup, not only the client. The authorization server, the BFF and the resource server are three separate Spring Boot services, so login is not handed to a hosted identity provider. A small message board is the demo application, which keeps the focus on the security architecture.",
@@ -141,16 +141,16 @@ const projects: Project[] = [
       "Documented the design decisions and compared the implementation with the requirements of RFC 10017.",
     ],
     tech: [
+      "Spring Boot",
+      "React",
+      "OAuth 2.0",
       "Java",
       "Spring Security",
-      "OAuth 2.0",
       "OpenID Connect",
-      "Spring Boot",
       "Spring Authorization Server",
       "Spring Cloud Gateway",
       "Spring Data JDBC",
       "PostgreSQL",
-      "React",
       "TypeScript",
       "TanStack Query",
       "JUnit",
@@ -177,7 +177,7 @@ const projects: Project[] = [
     slug: "substitute-scheduling",
     title: "Substitute Scheduling Demo",
     summary:
-      "Scheduling demo that helps a supervisor rearrange the day when a cleaner is absent, built with agentic coding.",
+      "Scheduling demo that helps a supervisor rearrange the day when an employee is absent, with a Spring Boot REST API and a React frontend.",
     description: [
       "A demo application that helps a cleaning company's supervisor rearrange the day when a cleaner is absent. Reporting an absence opens the cleaner's visits. For each open visit the app lists the possible substitutes in order of suitability with the reasons, and tells why the other cleaners cannot take it. If nobody can, it suggests the next suitable times. After a visit is reassigned, moved or cancelled, the app drafts a message for the customer.",
       "I built the demo with agentic coding, using Claude Code and JetBrains Air. I wrote the plan and the working rules that the agents followed, and reviewed their output in small, focused changes.",
@@ -192,14 +192,14 @@ const projects: Project[] = [
     ],
     tech: [
       "Java",
-      "Spring Boot",
+      "TypeScript",
       "React",
+      "Spring Boot",
       "Claude Code",
       "JetBrains Air",
       "Spring Data JDBC",
       "PostgreSQL",
       "Flyway",
-      "TypeScript",
       "TanStack Query",
       "Zod",
       "Tailwind CSS",

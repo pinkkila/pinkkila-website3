@@ -10,7 +10,7 @@ These rules were agreed with the pilot.
 
 | Text | Rule |
 | --- | --- |
-| Summary | One sentence, at most 120 characters. It says what the project is and what is notable about it. No "I". |
+| Summary | One sentence, at most 140 characters. It says what the project is and what is notable about it. No "I". |
 | Description | One to three short paragraphs. They say what the project is and why it is built that way. Details go to "What I built". |
 | What I built | Bullets that start with a verb in the past tense. They start from the CV bullets and are reordered or extended where the site stresses something else. Optional. |
 | Tech | Technologies and standards, spelled as in the CV. A method is listed only when it is the subject of the project, such as Infrastructure as Code. Ordered by importance, because the first three are shown on the card. |
@@ -94,11 +94,11 @@ Java, Spring Boot, Next.js, OAuth 2.0, OpenID Connect, Spring Security, Spring A
 | Live demo | None |
 | Extra links | "Bachelor's thesis (in Finnish)": https://urn.fi/URN:NBN:fi:amk-2026051211455 |
 | Group | Projects |
-| On Home | No |
+| On Home | Yes |
 
 ### Summary
 
-An implementation of the IETF's best practice for OAuth 2.0 in browser apps, with React and three Spring Boot services.
+A full-stack implementation of the BFF pattern, built to RFC 10017, the IETF's Best Current Practice for OAuth 2.0 in browser-based apps.
 
 ### Description
 
@@ -120,7 +120,7 @@ The project is part of my bachelor's thesis. Its README explains the design deci
 
 ### Tech
 
-Java, Spring Security, OAuth 2.0, OpenID Connect, Spring Boot, Spring Authorization Server, Spring Cloud Gateway, Spring Data JDBC, PostgreSQL, React, TypeScript, TanStack Query, JUnit, Mockito, Testcontainers, WireMock, Docker
+Spring Boot, React, OAuth 2.0, Java, Spring Security, OpenID Connect, Spring Authorization Server, Spring Cloud Gateway, Spring Data JDBC, PostgreSQL, TypeScript, TanStack Query, JUnit, Mockito, Testcontainers, WireMock, Docker
 
 ### Alt texts
 
@@ -143,7 +143,7 @@ Java, Spring Security, OAuth 2.0, OpenID Connect, Spring Boot, Spring Authorizat
 
 ### Summary
 
-Scheduling demo that helps a supervisor rearrange the day when a cleaner is absent, built with agentic coding.
+Scheduling demo that helps a supervisor rearrange the day when an employee is absent, with a Spring Boot REST API and a React frontend.
 
 ### Description
 
@@ -163,7 +163,7 @@ The project was built as an assignment, and all of its data is fictional. The us
 
 ### Tech
 
-Java, Spring Boot, React, Claude Code, JetBrains Air, Spring Data JDBC, PostgreSQL, Flyway, TypeScript, TanStack Query, Zod, Tailwind CSS, shadcn/ui, JUnit, Testcontainers, Vitest, Playwright, Docker, GitHub Actions, AWS
+Java, TypeScript, React, Spring Boot, Claude Code, JetBrains Air, Spring Data JDBC, PostgreSQL, Flyway, TanStack Query, Zod, Tailwind CSS, shadcn/ui, JUnit, Testcontainers, Vitest, Playwright, Docker, GitHub Actions, AWS
 
 ### Alt texts
 
@@ -184,7 +184,7 @@ Java, Spring Boot, React, Claude Code, JetBrains Air, Spring Data JDBC, PostgreS
 | Live demo | https://dev.pinkkila.com, with the note "desktop only" |
 | Extra links | None |
 | Group | Projects |
-| On Home | Yes |
+| On Home | No |
 
 ### Summary
 
