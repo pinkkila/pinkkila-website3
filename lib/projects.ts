@@ -171,6 +171,7 @@ const projects: Project[] = [
       },
     ],
     group: "project",
+    selected: true,
   },
   {
     slug: "substitute-scheduling",
@@ -275,7 +276,6 @@ const projects: Project[] = [
     github: "https://github.com/pinkkila/dev-academy-spring-2025-exercise",
     liveDemo: { href: "https://dev.pinkkila.com", note: "desktop only" },
     group: "project",
-    selected: true,
   },
   {
     slug: "room-reservation-api",
