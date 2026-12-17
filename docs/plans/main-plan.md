@@ -233,7 +233,8 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 - The logo is real text in `components/logo.tsx`, not an image, because the glow is a text shadow.
 - The font file `assets/fonts/tilt-neon-logo.woff2` has only the six letters of the word and is about 1 kB. It is loaded in the root layout, so it is preloaded on every page, with `display: "block"`, so the logo never shows in another font first.
 - Tilt Neon is used only for the logo and the favicon. All other text is Lato. Its license is next to the font file.
-- The glow is two layers of the same text: the letters with a tight glow, and a wide bloom below them. Only the opacity of the bloom is animated, which the browser does without drawing the glow again.
+- The glow of the logo is a little dimmed, and gets its full brightness while the logo link is hovered or has keyboard focus.
+- The glow is drawn with copies of the text below the letters. Only their opacity changes, in the pulse and in the dimming, which the browser does without drawing the glow again.
 - The favicon is a violet rounded square with a dark "p" in Tilt Neon, drawn as a path. The letter is thickened with a stroke, because the tube is too thin for a 16 px icon.
 - The Apple icon is a full violet square without rounded corners and without transparency. iOS rounds the corners itself and shows transparent areas as black.
 

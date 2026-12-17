@@ -51,10 +51,10 @@
   --text-shadow-glow-sm: 0 0 8px
     color-mix(in srgb, var(--brand) 60%, transparent);
 
-  /* The logo is lit in two layers, see components/logo.tsx. The sizes are in
-     em, so the glow grows with the logo. */
-  --text-shadow-logo-core:
-    0 0 0.06em #fff, 0 0 0.25em var(--brand), 0 0 0.6em var(--brand);
+  /* The logo is lit in three layers, see components/logo.tsx. The sizes are
+     in em, so the glow grows with the logo. */
+  --text-shadow-logo-letters: 0 0 0.06em #fff;
+  --text-shadow-logo-halo: 0 0 0.25em var(--brand), 0 0 0.6em var(--brand);
   --text-shadow-logo-bloom:
     0 0 1.3em color-mix(in srgb, var(--brand) 80%, transparent),
     0 0 2.6em color-mix(in srgb, var(--brand) 60%, transparent),
