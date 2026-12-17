@@ -7,6 +7,10 @@ const navItems = [
   { label: "About", href: "/about" },
 ] as const
 
+// The contact address of the site. It is a mailbox made for the site, not a
+// personal one.
+const CONTACT_EMAIL = "example@mail.com"
+
 // External profile links. They open in a new tab.
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/pinkkila", icon: GitHubIcon },
@@ -25,4 +29,4 @@ function isCurrentPage(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export { isCurrentPage, navItems, socialLinks }
+export { CONTACT_EMAIL, isCurrentPage, navItems, socialLinks }

@@ -3,9 +3,14 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MenuIcon, XIcon } from "lucide-react"
+import { MailIcon, MenuIcon, XIcon } from "lucide-react"
 
-import { isCurrentPage, navItems, socialLinks } from "@/lib/navigation"
+import {
+  CONTACT_EMAIL,
+  isCurrentPage,
+  navItems,
+  socialLinks,
+} from "@/lib/navigation"
 import { LinkPending } from "@/components/link-pending"
 import { Button } from "@/components/ui/button"
 import {
@@ -86,6 +91,18 @@ function MobileMenu() {
             </Link>
           ))}
           <Separator className="my-4" />
+          {/* The address never wraps, because a line break after its hyphen
+              would look like a hyphenated word. On a narrow phone the text is
+              smaller instead, so that it fits in the drawer. */}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            onClick={close}
+            className="flex min-h-14 items-center gap-3 px-4 text-lg whitespace-nowrap text-muted-foreground -outline-offset-2 max-[374px]:text-base max-[344px]:text-sm"
+          >
+            <MailIcon className="size-[22px] shrink-0" aria-hidden="true" />
+            <span className="sr-only">Email: </span>
+            {CONTACT_EMAIL}
+          </a>
           {socialLinks.map((link) => (
             <a
               key={link.href}

@@ -9,6 +9,7 @@ import {
   timeline,
 } from "@/lib/about"
 import { pageMetadata } from "@/lib/metadata"
+import { CONTACT_EMAIL } from "@/lib/navigation"
 
 export const metadata = pageMetadata({
   title: "About",
@@ -32,6 +33,17 @@ export default function AboutPage() {
         <div className="flex flex-col gap-4 text-base leading-relaxed md:text-lg">
           <p>{intro}</p>
           <p>{availability}</p>
+          {/* A link is 44 px tall, so its text has empty space above it. The
+              negative margin takes that space back. */}
+          <p className="-mt-2 flex flex-wrap items-center gap-x-2">
+            Contact me:
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex min-h-11 items-center rounded-md text-link underline decoration-brand/70 underline-offset-4 transition-colors hover:text-white hover:decoration-brand"
+            >
+              {CONTACT_EMAIL}
+            </a>
+          </p>
         </div>
       </div>
 

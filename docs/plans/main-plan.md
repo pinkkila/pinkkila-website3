@@ -7,7 +7,6 @@ It does not describe how a page looks. Layout, spacing, sizes, class names and t
 ## What is left
 
 - Vercel preview, the "Check after the first deploy" list and Lighthouse, see "Cache and loading".
-- Contact email in the footer. It is added once the address is chosen.
 - Launch: `www.pinkkila.com` is moved from CloudFront to Vercel.
 
 ## Working rules

@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, MailIcon } from "lucide-react"
 
 import { HOME_TITLE, pageMetadata } from "@/lib/metadata"
+import { CONTACT_EMAIL } from "@/lib/navigation"
 import { getSelectedProjects } from "@/lib/projects"
 import { LinkPending } from "@/components/link-pending"
 import { ProjectGrid } from "@/components/project-grid"
@@ -32,10 +33,22 @@ export default function HomePage() {
           I focus on understanding what&apos;s actually needed and making sure I
           deliver it as reliable, secure and well-tested software.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/about" className={buttonVariants({ size: "xl" })}>
+        <div className="mt-2 flex flex-wrap gap-3 md:mt-4">
+          {/* The label is the address itself, so a visitor without a mail app
+              can still read and copy it. */}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className={buttonVariants({ size: "xl" })}
+          >
+            <MailIcon data-icon="inline-start" aria-hidden="true" />
+            <span className="sr-only">Email: </span>
+            {CONTACT_EMAIL}
+          </a>
+          <Link
+            href="/about"
+            className={buttonVariants({ variant: "outline", size: "xl" })}
+          >
             About me
-            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
             <LinkPending />
           </Link>
         </div>

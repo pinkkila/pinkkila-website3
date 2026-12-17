@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { cacheLife } from "next/cache"
+import { MailIcon } from "lucide-react"
 
-import { navItems, socialLinks } from "@/lib/navigation"
+import { CONTACT_EMAIL, navItems, socialLinks } from "@/lib/navigation"
 import { FooterYear } from "@/components/footer-year"
 import { LinkPending } from "@/components/link-pending"
 import { Logo } from "@/components/logo"
@@ -40,6 +41,14 @@ async function SiteFooter() {
               </Link>
             ))}
           </div>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-base text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <MailIcon className="size-[18px]" aria-hidden="true" />
+            <span className="sr-only">Email: </span>
+            {CONTACT_EMAIL}
+          </a>
           <div className="flex flex-wrap justify-center">
             {socialLinks.map((link) => (
               <a
