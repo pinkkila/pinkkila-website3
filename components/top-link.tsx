@@ -27,7 +27,15 @@ function TopLink({
           !event.shiftKey &&
           !event.altKey
         if (plainClick && pathname === href) {
-          window.scrollTo({ top: 0 })
+          // The scroll is animated, unless the visitor has asked for less
+          // motion.
+          const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "instant" : "smooth",
+          })
         }
       }}
       {...props}
