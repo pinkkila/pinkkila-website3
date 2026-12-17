@@ -10,7 +10,7 @@ These rules were agreed with the pilot.
 
 | Text | Rule |
 | --- | --- |
-| Summary | One sentence, at most 140 characters. It says what the project is and what is notable about it. No "I". |
+| Summary | One or two sentences, at most 140 characters. It says what the project is and what is notable about it. A second sentence makes a separate point. No "I". |
 | Description | One to three short paragraphs. They say what the project is and why it is built that way. Details go to "What I built". |
 | What I built | Bullets that start with a verb in the past tense. They start from the CV bullets and are reordered or extended where the site stresses something else. Optional. |
 | Tech | Technologies and standards, spelled as in the CV. A method is listed only when it is the subject of the project, such as Infrastructure as Code. Ordered by importance, because the first three are shown on the card. |
@@ -51,7 +51,7 @@ These rules were agreed with the pilot.
 
 ### Summary
 
-Online store with a Next.js frontend, a Spring Boot REST API and login with OAuth 2.0 and OpenID Connect.
+Online store with Spring Boot backend services and a Next.js frontend. Login with OAuth 2.0 and OpenID Connect, using the BFF pattern.
 
 ### Description
 
@@ -73,7 +73,7 @@ Login uses OAuth 2.0 and OpenID Connect with the Backend for Frontend pattern. T
 
 ### Tech
 
-Java, Spring Boot, Next.js, OAuth 2.0, OpenID Connect, Spring Security, Spring Authorization Server, Spring Cloud Gateway, Spring Data JDBC, PostgreSQL, RabbitMQ, TypeScript, TanStack Query, Tailwind CSS, shadcn/ui
+Java, TypeScript, Next.js, Spring Boot, OAuth 2.0, OpenID Connect, Spring Security, Spring Authorization Server, Spring Cloud Gateway, Spring Data JDBC, PostgreSQL, RabbitMQ, TanStack Query, Tailwind CSS, shadcn/ui
 
 ### Alt texts
 

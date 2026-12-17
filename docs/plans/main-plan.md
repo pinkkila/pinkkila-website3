@@ -108,7 +108,7 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 ### Metadata
 
 - Every page gets its title, description, canonical address and link preview fields from `pageMetadata` in `lib/metadata.ts`.
-- A description is one sentence and at most 160 characters. The descriptions of Home, Projects and About contain the name "Petteri Pinkkilä".
+- A description is one or two sentences and at most 160 characters. The descriptions of Home, Projects and About contain the name "Petteri Pinkkilä".
 - The canonical address is always on `www.pinkkila.com`, so search engines do not list a Vercel address.
 - The sitemap has no dates, because reading the time would make it change on every build.
 

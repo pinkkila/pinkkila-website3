@@ -39,7 +39,7 @@ function pageMetadata({
 }: {
   // Without the site name. The root layout adds " | pinkkila".
   title: string
-  // One sentence, at most 160 characters.
+  // One or two sentences, at most 160 characters.
   description: string
   // The path of the page, for example "/projects".
   path: string

@@ -36,7 +36,7 @@ type Project = {
   // The last part of the URL: /projects/<slug>
   slug: string
   title: string
-  // One sentence, at most 140 characters. Also the page description.
+  // One or two sentences, at most 140 characters. Also the page description.
   summary: string
   // One to three paragraphs.
   description: string[]
@@ -71,7 +71,7 @@ const projects: Project[] = [
     slug: "online-store",
     title: "Full-stack Online Store",
     summary:
-      "Online store with a Next.js frontend, a Spring Boot REST API and login with OAuth 2.0 and OpenID Connect.",
+      "Online store with Spring Boot backend services and a Next.js frontend. Login with OAuth 2.0 and OpenID Connect, using the BFF pattern.",
     description: [
       "A customer-facing online store with a Next.js frontend and Spring Boot backend services. Customers browse products by category, filter them by price, sort them, fill a cart and place orders.",
       "The frontend combines Next.js server components with TanStack Query. A page is rendered on the server together with its data. After that the browser keeps the data cached, shows a loading state while new data is fetched and offers a retry if a request fails.",
@@ -88,8 +88,9 @@ const projects: Project[] = [
     ],
     tech: [
       "Java",
-      "Spring Boot",
+      "TypeScript",
       "Next.js",
+      "Spring Boot",
       "OAuth 2.0",
       "OpenID Connect",
       "Spring Security",
@@ -98,7 +99,6 @@ const projects: Project[] = [
       "Spring Data JDBC",
       "PostgreSQL",
       "RabbitMQ",
-      "TypeScript",
       "TanStack Query",
       "Tailwind CSS",
       "shadcn/ui",
