@@ -440,7 +440,7 @@ Every page has a short description for search engines. The same text is used as 
 
 ### Home
 
-A short page, not a long scroller. It has three parts and nothing else.
+A short page, not a long scroller. It has two parts and nothing else.
 
 **1. Hero**
 - Name: "Petteri Pinkkilä", in the hero title style.
@@ -449,16 +449,14 @@ A short page, not a long scroller. It has three parts and nothing else.
 - Two buttons: "Explore projects" (pink, goes to `/projects`) and "About me" (outline, goes to `/about`).
 - The role is `text-xl`, and `text-2xl` from 768 px. The sentence is balanced over its lines, so no single word is left alone on the last line.
 
-**2. Main stack**
-- One row of text badges that wraps on mobile: Java, Spring Boot, TypeScript, React, Next.js, PostgreSQL, AWS, Docker.
-- The row has the small label "Main stack" above it, in `text-sm text-muted-foreground`. It is an `h2` for screen readers, but does not look like a section heading.
-
-**3. Selected projects**
+**2. Selected projects**
 - Three project cards, the same card as on the Projects page.
 - The heading "Selected projects" (`h2`) above the cards.
 - A link "All projects" to `/projects` after the cards, as an outline button.
 - The cards load their images lazily, because they are below the hero.
 - The three projects are the ones marked "On Home" in "Project list".
+
+Home has no "Main stack" row of tech badges. It was removed: the hero sentence already names Java, Spring Boot and React, the project cards show their tech, and the full list is in "Skills" on About.
 
 ### Projects
 
@@ -683,7 +681,7 @@ From top to bottom:
 
 - **Routes:** `app/page.tsx`, `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx`.
 - **Project pages are static.** `generateStaticParams` returns every slug from `lib/projects.ts`, so all project pages are built ahead of time. This also means the header's `usePathname` needs no `Suspense` boundary.
-- **Shared components:** `components/project-grid.tsx` is the grid of cards on Home and on the Projects page, and it uses `components/project-card.tsx`. `components/tech-badge.tsx` is used on Home, cards and project pages.
+- **Shared components:** `components/project-grid.tsx` is the grid of cards on Home and on the Projects page, and it uses `components/project-card.tsx`. `components/tech-badge.tsx` is used on cards and project pages.
 - **Page spacing:** every page uses the utility class `page-padding` from `app/globals.css`: 40 px above and 80 px below the content on mobile, 64 px and 112 px from 768 px.
 - **Buttons:** `components/ui/button.tsx` has the size `xl`, 44 px tall with `text-base`. It is the size of the buttons on pages. A button that is a link is an `<a>` or `<Link>` with the classes from `buttonVariants`. The shadcn docs say not to render a link through `Button`, because Base UI would give the link the role "button".
 - **shadcn components:** a shadcn component is used wherever one fits: `Button`, `Badge`, `Card`, `Drawer` and `Separator` so far. A component is changed in its own file under `components/ui/`, not by overriding its colors or text styles where it is used.
