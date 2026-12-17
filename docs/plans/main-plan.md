@@ -128,6 +128,7 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 - The cover is inside the padding of the card, so every card starts with the same frame whatever its cover shows.
 - The tech badges are always one row and there is no "+N" badge. A badge that does not fit is hidden as a whole.
 - The whole card is one link. The link is on the title and is stretched over the card, so a screen reader reads only the title.
+- A project with a live demo has a "Live demo" marker on its cover. It is on the cover so that it takes no height from the card. It is the one exception to "no boxes around text", and it is not a badge.
 
 ### About
 
