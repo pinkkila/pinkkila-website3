@@ -23,8 +23,8 @@ type EducationEntry = {
   school: string
   period: string
   specialization: string
-  // One or two sentences about the studies.
-  details?: string
+  // One or two sentences about the studies. Each one is shown on its own line.
+  details?: string[]
   links?: { label: string; href: string }[]
 }
 
@@ -42,7 +42,7 @@ const timeline: TimelineEntry[] = [
     years: "2010–2016",
     title: "Business studies and Kela",
     story:
-      "I studied sales and marketing at Satakunta University of Applied Sciences and graduated as a Bachelor of Business Administration in 2015. In 2012 I was a trainee at Kela for six months, and from 2013 I worked there as a benefit processor, handling applications for student financial aid and conscript's allowance. At Kela I developed a systematic way of working that allowed me to process applications efficiently without compromising accuracy.",
+      "I studied sales and marketing at Satakunta University of Applied Sciences and graduated as a Bachelor of Business Administration in 2015. In 2012 I was a trainee at Kela for six months, and from 2013 to 2016 I worked there as a benefit processor, handling applications for student financial aid and conscript's allowance. At Kela I developed a systematic way of working that allowed me to process applications efficiently without compromising accuracy.",
   },
   {
     years: "2016–2021",
@@ -54,19 +54,19 @@ const timeline: TimelineEntry[] = [
     years: "2020",
     title: "A change of plans",
     story:
-      "In 2020 I lost a large part of my high-frequency hearing. With a hearing aid it does not affect my everyday life or my work, but a Front of House engineer has to hear the range I lost, so that career was no longer possible. I completed my qualification in 2021 and moved into sales, the field of my business degree.",
+      "In 2020 I lost a large part of my high-frequency hearing. With a hearing aid it does not affect my everyday life or my work, but a Front of House engineer has to hear the range I lost, so that career was no longer possible. I completed my qualification and moved into sales, the field of my business degree.",
   },
   {
     years: "2021–2022",
     title: "Sales at Gigantti",
     story:
-      "I worked as a salesperson at Gigantti, selling consumer electronics and related services. The job was to find out what a customer needed and to explain technical products clearly, whatever their experience level. While working there I started programming in my free time. I was completely hooked on coding, so I decided to become a software developer and left at the end of 2022 to start my studies.",
+      "I worked as a salesperson at Gigantti, selling consumer electronics and related services. A big part of the job was to find out what a customer needed and to explain technical products clearly, whatever their experience level. While working there I started learning to program. Soon I was spending most of my free time on it, so I decided to become a software developer and left at the end of 2022 to start my studies.",
   },
   {
     years: "2023–2026",
     title: "Software development",
     story:
-      "I studied software development at Haaga-Helia and graduated in May 2026 with a bachelor's degree in Business Information Technology. I focused on full-stack web development, including cloud deployment, and on application security. My thesis is about the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect, and in team projects I worked as Scrum Master. This work uses what the earlier years taught me: accuracy from Kela, technical work from music and an understanding of business and customers from sales.",
+      "I studied software development at Haaga-Helia and graduated in May 2026 with a bachelor's degree in Business Information Technology. I focused on full-stack web development, including cloud deployment, and on application security. My thesis is about the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect, and in team projects I worked as Scrum Master.",
   },
 ]
 
@@ -118,8 +118,10 @@ const education: EducationEntry[] = [
     school: "Haaga-Helia University of Applied Sciences",
     period: "01/2023–05/2026",
     specialization: "Software Development",
-    details:
-      "Thesis on the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect. Scrum Master in team projects.",
+    details: [
+      "Thesis on the Backend for Frontend pattern with OAuth 2.0 and OpenID Connect.",
+      "Scrum Master in team projects.",
+    ],
     links: [
       {
         label: "Thesis (in Finnish)",

@@ -99,9 +99,11 @@ export default function AboutPage() {
                 {entry.school} · {entry.specialization}
               </p>
               {entry.details && (
-                <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {entry.details}
-                </p>
+                <div className="text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {entry.details.map((detail) => (
+                    <p key={detail}>{detail}</p>
+                  ))}
+                </div>
               )}
               {entry.links && (
                 // A link is 44 px tall, so its text has empty space above it.
