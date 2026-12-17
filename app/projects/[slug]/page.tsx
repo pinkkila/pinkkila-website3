@@ -142,9 +142,20 @@ export default async function ProjectPage({
               <h2 id="what-i-built" className="text-2xl font-bold">
                 What I built
               </h2>
-              <ul className="flex max-w-prose list-disc flex-col gap-3 pl-5 text-base leading-relaxed marker:text-brand md:text-lg">
+              {/* The bullets are drawn as lit dots, like the dots of the
+                  timeline on About. A list marker cannot glow. The role keeps
+                  the list a list for screen readers when it has no markers. */}
+              <ul
+                role="list"
+                className="flex max-w-prose flex-col gap-3 pl-5 text-base leading-relaxed md:text-lg"
+              >
                 {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li
+                    key={highlight}
+                    className="relative before:absolute before:top-[calc(0.8125em-3px)] before:-left-4 before:size-1.5 before:rounded-full before:bg-white before:shadow-glow"
+                  >
+                    {highlight}
+                  </li>
                 ))}
               </ul>
             </section>
