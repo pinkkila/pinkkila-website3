@@ -249,10 +249,10 @@ const projects: Project[] = [
       "Deployed the backend to EC2 and the frontend to S3 behind CloudFront.",
     ],
     tech: [
-      "Java",
       "Spring Boot",
       "PostgreSQL",
       "React",
+      "Java",
       "TypeScript",
       "TanStack Query",
       "Tailwind CSS",
@@ -281,7 +281,7 @@ const projects: Project[] = [
     slug: "room-reservation-api",
     title: "Room Reservation API",
     summary:
-      "Spring Boot REST API for room reservations that rejects overlapping bookings. Tested in four layers, against a real PostgreSQL database.",
+      "Spring Boot REST API for managing room reservations. Validation, database constraints, Problem Details errors and four layers of tests.",
     description: [
       "A Spring Boot REST API for managing room reservations, built with Spring Data JDBC and PostgreSQL. It creates, lists and deletes reservations, with filtering by room, pagination and sorting. It rejects reservations in the past, reservations that end before they start and overlapping reservations for the same room.",
       "The API is tested in four layers, from unit tests to full integration tests that run through HTTP against a real PostgreSQL database.",
@@ -394,10 +394,10 @@ const projects: Project[] = [
     ],
     tech: [
       "Kali Linux",
-      "nmap",
-      "ffuf",
       "OWASP ZAP",
       "Metasploit",
+      "ffuf",
+      "nmap",
       "Hashcat",
       "John the Ripper",
       "mitmproxy",
@@ -422,7 +422,7 @@ const projects: Project[] = [
       "The course covered the TCP/IP protocol suite, network traffic analysis with Wireshark and attacks in emulated network environments. The exercises included ICMP spoofing, a man-in-the-middle attack with ARP cache poisoning, TCP session hijacking and denial-of-service attacks.",
       "The reports also cover credential harvesting with Evilginx2, radio-frequency analysis with software-defined radio, and the security of NFC and RFID.",
     ],
-    tech: ["Kali Linux", "Wireshark", "nmap", "mininet", "Evilginx2"],
+    tech: ["Wireshark", "nmap", "mininet", "Kali Linux", "Evilginx2"],
     cover: {
       src: networkAttacksCover,
       alt: "A Wireshark packet list of an ARP cache poisoning attack, and the details of one packet with a warning about a duplicate IP address.",

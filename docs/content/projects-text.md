@@ -208,7 +208,7 @@ The project is my solution to a public coding exercise, which I completed as pra
 
 ### Tech
 
-Java, Spring Boot, PostgreSQL, React, TypeScript, TanStack Query, Tailwind CSS, shadcn/ui, JUnit, Mockito, Testcontainers, AWS, Linux
+Spring Boot, PostgreSQL, React, Java, TypeScript, TanStack Query, Tailwind CSS, shadcn/ui, JUnit, Mockito, Testcontainers, AWS, Linux
 
 ### Alt texts
 
@@ -232,7 +232,7 @@ Java, Spring Boot, PostgreSQL, React, TypeScript, TanStack Query, Tailwind CSS, 
 
 ### Summary
 
-Spring Boot REST API for room reservations that rejects overlapping bookings. Tested in four layers, against a real PostgreSQL database.
+Spring Boot REST API for managing room reservations. Validation, database constraints, Problem Details errors and four layers of tests.
 
 ### Description
 
@@ -410,7 +410,7 @@ None.
 
 ### Tech
 
-Kali Linux, nmap, ffuf, OWASP ZAP, Metasploit, Hashcat, John the Ripper, mitmproxy, masscan, msfvenom, pencode
+Kali Linux, OWASP ZAP, Metasploit, ffuf, nmap, Hashcat, John the Ripper, mitmproxy, masscan, msfvenom, pencode
 
 ### Alt texts
 
@@ -449,7 +449,7 @@ None.
 
 ### Tech
 
-Kali Linux, Wireshark, nmap, mininet, Evilginx2
+Wireshark, nmap, mininet, Kali Linux, Evilginx2
 
 ### Alt texts
 

@@ -126,7 +126,8 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 
 **Project card:**
 - The cover is inside the padding of the card, so every card starts with the same frame whatever its cover shows.
-- The tech badges are always one row and there is no "+N" badge. A badge that does not fit is hidden as a whole.
+- The tech badges are always one row and there is no "+N" badge. A badge that does not fit is hidden as a whole. A second row was considered and left out, because it makes the card look messy.
+- So the third badge is not shown everywhere. A wide set of badges loses it on narrow cards: in windows from 1024 to about 1150 px wide, where three cards are side by side at their narrowest, and on small phones, about 360 px wide and narrower. The first two badges of a project are the ones every visitor sees.
 - The whole card is one link. The link is on the title and is stretched over the card, so a screen reader reads only the title.
 - A project with a live demo has a "Live demo" marker on its cover. It is on the cover so that it takes no height from the card. It is the one exception to "no boxes around text", and it is not a badge.
 
