@@ -45,8 +45,8 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 - The role line on Home is grey, so the name above it leads.
 
 **Motion:**
-- The only thing that moves is the outer bloom of the logo, which dims and comes back in six seconds. There is no flicker.
-- With `prefers-reduced-motion` the logo is still.
+- Two things move. The outer bloom of the logo dims and comes back in six seconds, without flicker. The lit line under the current page in the header slides to the new link when the page changes.
+- With `prefers-reduced-motion` the logo is still and the line jumps.
 
 **The drafts** that led to this look are `neon-brand-drafts.html`, `neon-brand-drafts-2.html` and `neon-brand-drafts-3.html` in `docs/drafts/`, which is not in git. They are kept.
 
