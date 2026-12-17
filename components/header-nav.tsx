@@ -1,10 +1,10 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { isCurrentPage, navItems } from "@/lib/navigation"
 import { LinkPending } from "@/components/link-pending"
+import { TopLink } from "@/components/top-link"
 
 // The desktop navigation. It is a client component because it marks the
 // current page.
@@ -14,7 +14,7 @@ function HeaderNav() {
   return (
     <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
       {navItems.map((item) => (
-        <Link
+        <TopLink
           key={item.href}
           href={item.href}
           aria-current={isCurrentPage(pathname, item.href) ? "page" : undefined}
@@ -22,7 +22,7 @@ function HeaderNav() {
         >
           {item.label}
           <LinkPending />
-        </Link>
+        </TopLink>
       ))}
     </nav>
   )

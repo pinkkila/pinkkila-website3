@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { cacheLife } from "next/cache"
 import { MailIcon } from "lucide-react"
 
@@ -6,6 +5,7 @@ import { CONTACT_EMAIL, navItems, socialLinks } from "@/lib/navigation"
 import { FooterYear } from "@/components/footer-year"
 import { LinkPending } from "@/components/link-pending"
 import { Logo } from "@/components/logo"
+import { TopLink } from "@/components/top-link"
 
 // Reading the time is request-time data, so it is cached. The pages stay
 // static and the year is written into them on the server.
@@ -21,24 +21,24 @@ async function SiteFooter() {
   return (
     <footer className="border-t border-border">
       <div className="page-container flex flex-col items-center gap-3 py-10">
-        <Link
+        <TopLink
           href="/"
           aria-label="pinkkila, home"
           className="inline-flex h-11 items-center rounded-md"
         >
           <Logo />
-        </Link>
+        </TopLink>
         <nav aria-label="Footer" className="flex flex-col items-center">
           <div className="flex flex-wrap justify-center">
             {navItems.map((item) => (
-              <Link
+              <TopLink
                 key={item.href}
                 href={item.href}
                 className="inline-flex min-h-11 items-center rounded-md px-4 text-base text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
                 <LinkPending />
-              </Link>
+              </TopLink>
             ))}
           </div>
           <a

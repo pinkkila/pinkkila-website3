@@ -82,7 +82,8 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 - The header is sticky and always 72 px tall (`--header-height`), so nothing moves when it changes look. Below 768 px it is the mobile header with the menu button.
 - The mobile menu is the shadcn `Drawer`, opening from the right. It was chosen because it can be closed with a swipe. `<body>` has `position: relative`, which the drawer overlay needs on iOS Safari.
 - The year in the footer is never hard-coded, see "Footer year".
-- The header and footer are server components. Only the current-page marking, the scrolled state, the mobile menu and the footer year are client components.
+- The header and footer are server components. Only the current-page marking, the scrolled state, the mobile menu, the footer year and the links to the pages are client components.
+- A header, menu or footer link to the page that is already open scrolls to the top. Next.js would keep the scroll position, so the click would do nothing. These links are the client component `TopLink`.
 
 **Accessibility rules for the whole site:**
 - The first focusable element on every page is the "Skip to content" link.

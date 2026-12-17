@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { MailIcon, MenuIcon, XIcon } from "lucide-react"
 
@@ -12,6 +11,7 @@ import {
   socialLinks,
 } from "@/lib/navigation"
 import { LinkPending } from "@/components/link-pending"
+import { TopLink } from "@/components/top-link"
 import { Button } from "@/components/ui/button"
 import {
   Drawer,
@@ -77,7 +77,7 @@ function MobileMenu() {
           className="flex flex-1 flex-col overflow-y-auto py-2"
         >
           {navItems.map((item) => (
-            <Link
+            <TopLink
               key={item.href}
               href={item.href}
               aria-current={
@@ -88,7 +88,7 @@ function MobileMenu() {
             >
               {item.label}
               <LinkPending />
-            </Link>
+            </TopLink>
           ))}
           <Separator className="my-4" />
           {/* The address never wraps, because a line break after its hyphen
