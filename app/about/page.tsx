@@ -1,7 +1,13 @@
 import { Fragment } from "react"
 import { ArrowUpRightIcon } from "lucide-react"
 
-import { education, intro, skillGroups, timeline } from "@/lib/about"
+import {
+  availability,
+  education,
+  intro,
+  skillGroups,
+  timeline,
+} from "@/lib/about"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata({
@@ -23,7 +29,10 @@ export default function AboutPage() {
         <h1 className="text-3xl leading-tight font-black tracking-tight md:text-4xl">
           About
         </h1>
-        <p className="text-base leading-relaxed md:text-lg">{intro}</p>
+        <div className="flex flex-col gap-4 text-base leading-relaxed md:text-lg">
+          <p>{intro}</p>
+          <p>{availability}</p>
+        </div>
       </div>
 
       <Section id="my-path" title="My path">

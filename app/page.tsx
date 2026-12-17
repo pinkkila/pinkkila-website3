@@ -33,16 +33,9 @@ export default function HomePage() {
           deliver it as reliable, secure and well-tested software.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link href="/projects" className={buttonVariants({ size: "xl" })}>
-            Explore projects
-            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-            <LinkPending />
-          </Link>
-          <Link
-            href="/about"
-            className={buttonVariants({ variant: "outline", size: "xl" })}
-          >
+          <Link href="/about" className={buttonVariants({ size: "xl" })}>
             About me
+            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
             <LinkPending />
           </Link>
         </div>

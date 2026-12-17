@@ -31,6 +31,11 @@ type EducationEntry = {
 const intro =
   "I'm a full-stack web developer with a strong mix of technical and people skills. With bachelor's degrees in both software development and sales and marketing, plus work experience in sales, I understand business needs as well as technical ones."
 
+// What I am looking for and where I am. Written for the site, it is not in
+// the bio or the CV.
+const availability =
+  "I'm looking for a software developer role. Based in Finland and ready to relocate, in Finland or abroad."
+
 // In chronological order, oldest first.
 const timeline: TimelineEntry[] = [
   {
@@ -141,5 +146,5 @@ const education: EducationEntry[] = [
   },
 ]
 
-export { education, intro, skillGroups, timeline }
+export { availability, education, intro, skillGroups, timeline }
 export type { EducationEntry, SkillGroup, TimelineEntry }
