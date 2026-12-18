@@ -9,7 +9,7 @@ const navItems = [
 
 // The contact address of the site. It is a mailbox made for the site, not a
 // personal one.
-const CONTACT_EMAIL = "example@mail.com"
+const CONTACT_EMAIL = "petteri.pinkkila@outlook.com"
 
 // External profile links. They open in a new tab.
 const socialLinks = [
