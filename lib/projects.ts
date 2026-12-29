@@ -13,6 +13,7 @@ import roomReservationApiCover from "@/assets/projects/room-reservation-api/cove
 import ciCdPipelineAwsCover from "@/assets/projects/ci-cd-pipeline-aws/cover.png"
 import vocabularyPracticeAppCover from "@/assets/projects/vocabulary-practice-app/cover.png"
 import configurationManagementCover from "@/assets/projects/configuration-management/cover.png"
+import linuxServersCover from "@/assets/projects/linux-servers/cover.png"
 import penetrationTestingCover from "@/assets/projects/penetration-testing/cover.png"
 import networkAttacksCover from "@/assets/projects/network-attacks/cover.png"
 
@@ -363,6 +364,24 @@ const projects: Project[] = [
     },
     github: "https://github.com/pinkkila/words",
     group: "project",
+  },
+  {
+    slug: "linux-servers",
+    title: "Linux Palvelimet - Homework Reports",
+    summary:
+      "Homework reports from a Linux server course: a public web server on AWS with Apache, SSH, a firewall, DNS and HTTPS.",
+    description: [
+      "Homework reports for the course Linux palvelimet (Linux Servers), taught by Tero Karvinen. The reports are written in Finnish.",
+      "The main thread of the course was setting up a public web server. In the reports I set up a Debian server on AWS EC2 with SSH key login and a firewall, serve websites with Apache virtual hosts, point a domain to the server with DNS records and add HTTPS with a Let's Encrypt certificate. The finished site got an A rating in the SSL Labs test.",
+      "The reports also cover installing Arch Linux on a MacBook, reading server logs, file permissions and shell scripts.",
+    ],
+    tech: ["Linux", "Apache", "AWS", "OpenSSH", "Let's Encrypt", "UFW", "DNS"],
+    cover: {
+      src: linuxServersCover,
+      alt: "An excerpt of an Apache configuration file with a virtual host that serves a website over HTTPS with a TLS certificate.",
+    },
+    github: "https://github.com/pinkkila/linux-palvelimet",
+    group: "coursework",
   },
   {
     slug: "configuration-management",

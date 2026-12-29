@@ -160,7 +160,7 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 | Code, terminal or JSON output | The real text, set in Geist Mono on a dark panel with a large font and few lines. A helper page draws it, and the page is captured like a web app screenshot. If lines are left out, the picture says "excerpt". |
 | Phone app | Two or three full phone screens side by side on a 16:9 dark canvas. |
 
-- The helper pages are in `docs/covers/`, one for each of the covers `bff-pattern`, `room-reservation-api`, `configuration-management`, `penetration-testing` and `network-attacks`. Each page starts with a comment that tells how to capture it and where its text comes from.
+- The helper pages are in `docs/covers/`, one for each of the covers `bff-pattern`, `room-reservation-api`, `configuration-management`, `linux-servers`, `penetration-testing` and `network-attacks`. Each page starts with a comment that tells how to capture it and where its text comes from.
 - The other covers were made from existing pictures. The original pictures are in `docs/drafts/`, which is not in git.
 
 **More screenshots on a project page:**
@@ -213,7 +213,7 @@ The look is a violet neon sign in a dark room. It replaced a flat shocking pink,
 
 ### Build output
 
-- All ten project pages are listed as static. The extra line `/projects/[slug]` with the mark "Partial Prerender" is the route for addresses that are not a project.
+- All eleven project pages are listed as static. The extra line `/projects/[slug]` with the mark "Partial Prerender" is the route for addresses that are not a project.
 - An address that is not a project answers with status 200 and a `noindex` tag on the first request and with 404 after that. This is how Next.js works when Cache Components is on.
 
 ### Performance target

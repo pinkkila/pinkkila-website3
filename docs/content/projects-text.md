@@ -1,8 +1,8 @@
 # Project texts
 
-All text for the ten projects. It is written and reviewed here, and copied into `lib/projects.ts` when the project data is created.
+All text for the eleven projects. It is written and reviewed here, and copied into `lib/projects.ts` when the project data is created.
 
-Project 1 was the pilot. All ten projects are written in the same style and are approved.
+Project 1 was the pilot. All eleven projects are written in the same style and are approved.
 
 ## Rules
 
@@ -27,7 +27,7 @@ These rules were agreed with the pilot.
 | 5 | Room reservation API | A small API done carefully: validation, constraints, errors and tests |
 | 6 | CI/CD pipeline | Cloud infrastructure and documentation |
 | 7 | Vocabulary app | Mobile development |
-| 8–10 | Coursework | Linux administration and security testing |
+| 8–11 | Coursework | Linux administration and security testing |
 
 **Wording:**
 - "Online store", not "webstore".
@@ -342,7 +342,46 @@ React Native, Expo, TypeScript, SQLite, OpenAI API
 
 ---
 
-## 8. Palvelinten Hallinta - Homework Reports
+## 8. Linux Palvelimet - Homework Reports
+
+| Field | Value |
+| --- | --- |
+| Slug | `linux-servers` |
+| GitHub | https://github.com/pinkkila/linux-palvelimet |
+| Live demo | None |
+| Extra links | None |
+| Group | Coursework |
+| On Home | No |
+
+### Summary
+
+Homework reports from a Linux server course: a public web server on AWS with Apache, SSH, a firewall, DNS and HTTPS.
+
+### Description
+
+Homework reports for the course Linux palvelimet (Linux Servers), taught by Tero Karvinen. The reports are written in Finnish.
+
+The main thread of the course was setting up a public web server. In the reports I set up a Debian server on AWS EC2 with SSH key login and a firewall, serve websites with Apache virtual hosts, point a domain to the server with DNS records and add HTTPS with a Let's Encrypt certificate. The finished site got an A rating in the SSL Labs test.
+
+The reports also cover installing Arch Linux on a MacBook, reading server logs, file permissions and shell scripts.
+
+### What I built
+
+None.
+
+### Tech
+
+Linux, Apache, AWS, OpenSSH, Let's Encrypt, UFW, DNS
+
+### Alt texts
+
+| Picture | Alt text |
+| --- | --- |
+| `cover.png` | An excerpt of an Apache configuration file with a virtual host that serves a website over HTTPS with a TLS certificate. |
+
+---
+
+## 9. Palvelinten Hallinta - Homework Reports
 
 | Field | Value |
 | --- | --- |
@@ -381,7 +420,7 @@ IaC, Linux, Salt, Vagrant
 
 ---
 
-## 9. Tunkeutumistestaus - Homework Reports
+## 10. Tunkeutumistestaus - Homework Reports
 
 | Field | Value |
 | --- | --- |
@@ -420,7 +459,7 @@ Kali Linux, OWASP ZAP, Metasploit, ffuf, nmap, Hashcat, John the Ripper, mitmpro
 
 ---
 
-## 10. Verkkoon tunkeutuminen ja tiedustelu - Homework Reports
+## 11. Verkkoon tunkeutuminen ja tiedustelu - Homework Reports
 
 | Field | Value |
 | --- | --- |
