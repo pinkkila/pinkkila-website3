@@ -82,6 +82,7 @@ const skillGroups: SkillGroup[] = [
       "Tailwind CSS",
       "shadcn/ui",
       "TanStack Query",
+      "Zustand",
       "Zod",
     ],
   },
