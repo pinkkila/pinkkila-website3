@@ -342,7 +342,7 @@ React Native, Expo, TypeScript, SQLite, OpenAI API
 
 ---
 
-## 8. Linux Palvelimet - Homework Reports
+## 8. Linux-palvelimet - Homework Reports
 
 | Field | Value |
 | --- | --- |
@@ -359,7 +359,7 @@ Homework reports from a Linux server course: a public web server on AWS with Apa
 
 ### Description
 
-Homework reports for the course Linux palvelimet (Linux Servers), taught by Tero Karvinen. The reports are written in Finnish.
+Homework reports for the course Linux-palvelimet (Linux Servers), taught by Tero Karvinen. The reports are written in Finnish.
 
 The main thread of the course was setting up a public web server. In the reports I set up a Debian server on AWS EC2 with SSH key login and a firewall, serve websites with Apache virtual hosts, point a domain to the server with DNS records and add HTTPS with a Let's Encrypt certificate. The finished site got an A rating in the SSL Labs test.
 
@@ -381,7 +381,7 @@ Linux, Apache, AWS, OpenSSH, Let's Encrypt, UFW, DNS
 
 ---
 
-## 9. Palvelinten Hallinta - Homework Reports
+## 9. Palvelinten hallinta - Homework Reports
 
 | Field | Value |
 | --- | --- |
