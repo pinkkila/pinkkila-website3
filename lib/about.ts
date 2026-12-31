@@ -29,7 +29,7 @@ type EducationEntry = {
 }
 
 const intro =
-  "I'm a full-stack web developer with a strong mix of technical and people skills. With bachelor's degrees in both software development and sales and marketing, plus work experience in sales, I understand business needs as well as technical ones."
+  "I'm a full-stack software developer with a strong mix of technical and people skills. With bachelor's degrees in both software development and sales and marketing, plus work experience in sales, I understand business needs as well as technical ones."
 
 // What I am looking for and where I am. Written for the site, it is not in
 // the bio or the CV.

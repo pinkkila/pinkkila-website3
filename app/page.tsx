@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   title: HOME_TITLE,
   fullTitle: HOME_TITLE,
   description:
-    "Portfolio of Petteri Pinkkilä, a full-stack web developer who builds reliable, secure and well-tested web applications.",
+    "Portfolio of Petteri Pinkkilä, a software developer who builds reliable, secure and well-tested full-stack applications.",
   path: "/",
 })
 
@@ -26,7 +26,7 @@ export default function HomePage() {
             Petteri Pinkkilä
           </h1>
           <p className="text-xl font-bold text-muted-foreground md:text-2xl">
-            Full-stack Web Developer
+            Software Developer
           </p>
         </div>
         <p className="max-w-prose text-base leading-relaxed text-balance md:text-lg">

@@ -7,7 +7,7 @@ const SITE_URL = "https://www.pinkkila.com"
 const SITE_NAME = "pinkkila"
 
 // The title of Home, and of any page that sets no title.
-const HOME_TITLE = "Petteri Pinkkilä | Full-stack Web Developer"
+const HOME_TITLE = "Petteri Pinkkilä | Software Developer"
 
 // The image of link previews, the same for every page. The file is
 // public/opengraph-image.png.
@@ -15,7 +15,7 @@ const PREVIEW_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "pinkkila. Petteri Pinkkilä, Full-stack Web Developer.",
+  alt: "pinkkila. Petteri Pinkkilä, Software Developer.",
 }
 
 // The link preview fields that are the same on every page. A page that sets
